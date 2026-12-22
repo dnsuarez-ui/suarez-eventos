@@ -1,0 +1,6 @@
+# Sistema
+.DS_Store
+
+# Entorno de Python de las herramientas (lo crea tools/fotos-hero.sh)
+tools/.venv/
+__pycache__/

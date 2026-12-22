@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Trabajos — "Nuestro trabajo, en escena"
+   La sección sube sobre Nosotros (sticky stack, js/stack.js). Al llegar arriba
+   queda fija: el título se queda y la tira de piezas 9:16 se desplaza en
+   horizontal mientras el usuario sigue scrolleando hacia abajo (js/work.js).
+   Sin JS: tira con scroll horizontal nativo.
+   ========================================================================== */
+
+.work {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.work__pin {
+  /* El título usa .section-head (base.css) */
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4.5vh, 64px);
+  padding: clamp(88px, 13vh, 136px) 0 clamp(32px, 6vh, 64px);
+}
+
+/* ---------- Tira de piezas ---------- */
+
+.work__viewport {
+  overflow-x: auto;              /* sin JS: scroll horizontal nativo */
+  scrollbar-width: none;
+}
+
+.work__track {
+  display: flex;
+  gap: var(--work-gap);
+  width: max-content;
+  padding: 0 var(--space-edge);
+  list-style: none;
+}
+
+.work__item {
+  /* Ancho: entran --work-visible piezas a lo ancho de la pantalla */
+  --w: calc((100vw - var(--space-edge)) / var(--work-visible) - var(--work-gap));
+  flex: none;
+  width: var(--w);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--work-radius);
+  background: #141414;
+}
+
+.work__media,
+.work__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.work__media img,
+video.work__media {
+  object-fit: cover;
+}
+
+/* ---------- Con JS: sección fija + desplazamiento horizontal ---------- */
+
+.js .work {
+  /* Alto = una pantalla + el recorrido horizontal (lo calcula work.js) */
+  height: calc(100vh + var(--work-run, 0px));
+  height: calc(100svh + var(--work-run, 0px));
+}
+
+.js .work__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.js .work__viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+  container-type: size;
+}
+
+.js .work__track {
+  height: 100%;
+  align-items: center;     /* sin estirar: manda el 9:16 */
+  will-change: transform;
+}
+
+.js .work__item {
+  /* Si la pantalla es baja, manda el alto disponible */
+  position: relative;
+  width: min(var(--w), 100cqh * 9 / 16);
+  height: auto;
+  transform-origin: 50% 50%;
+}
+
+/* Parallax interno: la imagen es un poco más ancha que su marco y se corre
+   apenas en sentido contrario (lo mueve work.js). */
+.js .work__media {
+  width: 116%;
+  margin-left: -8%;
+}
+
+/* Extremos: la pieza que entra o sale por un borde está "apagada" (más chica
+   y oscura) y se enciende al entrar del todo: el mismo gesto que las letras
+   del hero y los íconos. work.js mueve la escala de .work__item y la
+   opacidad de esta capa; las dos las resuelve la placa de video. */
+.work__shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Entrada de la tira ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* La tira entra después del título, con el mismo gesto */
+  .js .work__viewport[data-reveal] {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .js .work__viewport.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-slower) var(--ease-out),
+      transform var(--dur-slower) var(--ease-out);
+    transition-delay: 240ms;
+  }
+}
+
+/* Ken Burns de las fotos: acercamiento lento con corrimiento, para que
+   convivan con los videos. Solo transform, lo
+   mueve la placa de video. Cada foto arranca en otro momento (--i) y las
+   pares van hacia el otro lado. Se pausa cuando la sección no está en
+   pantalla (work.js → .is-active). */
+@media (prefers-reduced-motion: no-preference) {
+  .work__media img {
+    transform-origin: 50% 50%;
+    animation: work-drift var(--work-drift-dur) var(--ease-in-out) infinite alternate both;
+    animation-delay: calc(var(--i, 0) * -3.3s);
+    animation-play-state: paused;
+  }
+
+  .work__item:nth-child(even) .work__media img { animation-name: work-drift-alt; }
+
+  .work.is-active .work__media img { animation-play-state: running; }
+}
+
+@keyframes work-drift {
+  from { transform: scale(1.04) translate3d(1%, 1.5%, 0); }
+  to   { transform: scale(var(--work-drift-scale)) translate3d(-3%, -2.5%, 0); }
+}
+
+@keyframes work-drift-alt {
+  from { transform: scale(var(--work-drift-scale)) translate3d(3%, 2%, 0); }
+  to   { transform: scale(1.04) translate3d(-1%, -2%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .work__media { width: 100%; margin-left: 0; transform: none; }
+}

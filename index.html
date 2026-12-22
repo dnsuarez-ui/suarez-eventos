@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suarez Eventos · Sonido, iluminación, video y DJ en Mar del Plata</title>
+  <meta name="description" content="Suarez Eventos: sonido, iluminación, video y DJ para eventos en Mar del Plata.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:,"> <!-- reemplazar por el favicon real -->
+
+  <!-- Intro: con JS, todo arranca oculto salvo el logo. Si algo falla, a los 10 s se muestra igual. -->
+  <script>
+    (function (d) {
+      d.classList.add("js", "is-intro");
+      window.__heroFailsafe = setTimeout(function () {
+        d.classList.remove("is-intro");
+        d.classList.add("is-ready", "is-settled");
+      }, 10000);
+    })(document.documentElement);
+  </script>
+
+  <!-- Tipografías propias, pedidas antes que el CSS las descubra -->
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/clients.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+  <!-- Intro: logo centrado mientras carga. Se apaga y se enciende el hero. -->
+  <div class="intro" aria-hidden="true">
+    <img class="intro__logo" src="assets/suarez-eventos-logo.svg" alt="" width="140" height="50">
+  </div>
+
+  <header class="site-header">
+    <a class="site-header__logo" href="./">
+      <img src="assets/suarez-eventos-logo.svg" alt="Suarez Eventos" width="140" height="50">
+    </a>
+
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menú" data-menu-toggle>
+      <span class="site-header__toggle-text">Menú</span>
+    </button>
+
+    <nav class="site-nav" id="site-menu" aria-label="Principal" data-menu>
+      <ul class="site-nav__list">
+        <li style="--n:0"><a href="#servicios">Servicios</a></li>
+        <li style="--n:1"><a href="#trabajos">Trabajos</a></li>
+      </ul>
+    </nav>
+
+    <!-- Llamado principal: siempre visible, también en mobile (fuera del menú) -->
+    <a class="site-header__cta" href="#contacto">Contacto</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <h1 class="visually-hidden" id="hero-title">Suarez Eventos: sonido, iluminación, video y DJ para eventos en Mar del Plata</h1>
+
+      <div class="hero__media" data-hero-media>
+        <!-- Primera slide (tiene que coincidir con la primera de js/config.js) -->
+        <picture>
+          <source type="image/avif" media="(max-aspect-ratio: 3/4)" srcset="assets/hero/hero-1-bodas-m.avif">
+          <source type="image/jpeg" media="(max-aspect-ratio: 3/4)" srcset="assets/hero/hero-1-bodas-m.jpg">
+          <source type="image/avif"
+                  srcset="assets/hero/hero-1-bodas-1280.avif 1280w, assets/hero/hero-1-bodas-1920.avif 1920w, assets/hero/hero-1-bodas-2560.avif 2560w"
+                  sizes="(min-aspect-ratio: 3/2) 100vw, 150vh">
+          <img class="hero__layer" data-hero-image fetchpriority="high"
+               src="assets/hero/hero-1-bodas-1920.jpg"
+               srcset="assets/hero/hero-1-bodas-1280.jpg 1280w, assets/hero/hero-1-bodas-1920.jpg 1920w, assets/hero/hero-1-bodas-2560.jpg 2560w"
+               sizes="(min-aspect-ratio: 3/2) 100vw, 150vh"
+               alt="Novios sonriendo en el altar de una boda, ella apoyada en el hombro de él, con invitados y flores bajo una carpa iluminada.">
+        </picture>
+        <canvas class="hero__canvas" aria-hidden="true" data-hero-canvas></canvas>
+        <div class="hero__shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__bottom">
+        <p class="hero__word" data-hero-word>
+          <span class="visually-hidden" data-label>Bodas</span>
+          <span class="hero__word-base" aria-hidden="true" data-letters>Bodas</span>
+          <span class="hero__word-glow" aria-hidden="true" data-glow>Bodas</span>
+        </p>
+        <div class="hero__text" data-hero-text>
+          <p class="hero__tag">#EventMakers</p>
+          <p class="hero__phrase" data-hero-phrase>Cada detalle importa cuando se trata de celebrar un momento único. Nosotros hacemos que todo esté a la altura.</p>
+        </div>
+      </div>
+
+      <button class="hero__pause" type="button" aria-label="Pausar presentación de fotos" hidden data-hero-pause>
+        <svg class="hero__pause-icon hero__pause-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/>
+        </svg>
+        <svg class="hero__pause-icon hero__pause-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/>
+        </svg>
+      </button>
+    </section>
+
+    <section class="about panel" id="nosotros" data-header="brand" aria-labelledby="about-title">
+      <h2 class="visually-hidden" id="about-title">Nosotros</h2>
+      <p class="about__statement" data-scroll-words>Somos Suarez Eventos, un equipo especializado en producción técnica para eventos. Integramos <strong>sonido, iluminación, pantallas LED y tecnología audiovisual</strong> para crear experiencias donde cada detalle cuenta.</p>
+
+      <div class="about__services" id="servicios">
+        <h2 class="visually-hidden">Servicios</h2>
+        <ul class="services" data-reveal>
+          <li class="service" style="--i:0">
+            <svg class="service__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.05,1.25 L12.05,1.25 C13.887,1.25 15.333,1.25 16.475,1.387 C17.643,1.527 18.59,1.82 19.375,2.478 C19.609,2.675 19.825,2.891 20.022,3.125 C20.68,3.909 20.973,4.857 21.113,6.025 C21.25,7.167 21.25,8.613 21.25,10.45 L21.25,13.55 C21.25,15.387 21.25,16.833 21.113,17.975 C20.973,19.143 20.68,20.09 20.022,20.875 C19.825,21.109 19.609,21.325 19.375,21.522 C18.59,22.18 17.643,22.473 16.475,22.613 C15.333,22.75 13.887,22.75 12.05,22.75 L11.95,22.75 C10.113,22.75 8.667,22.75 7.525,22.613 C6.357,22.473 5.41,22.18 4.625,21.522 C4.391,21.325 4.175,21.109 3.978,20.875 C3.32,20.09 3.027,19.143 2.887,17.975 C2.75,16.833 2.75,15.387 2.75,13.55 L2.75,10.45 C2.75,8.613 2.75,7.167 2.887,6.025 C3.027,4.857 3.32,3.909 3.978,3.125 C4.175,2.891 4.391,2.675 4.625,2.478 C5.41,1.82 6.357,1.527 7.525,1.387 C8.667,1.25 10.113,1.25 11.95,1.25 L12.05,1.25 Z M7.704,2.876 C6.68,2.999 6.06,3.233 5.59,3.627 C5.422,3.768 5.268,3.922 5.127,4.09 C4.733,4.56 4.499,5.18 4.376,6.204 C4.251,7.246 4.25,8.602 4.25,10.5 L4.25,13.5 C4.25,15.398 4.251,16.754 4.376,17.796 C4.499,18.82 4.733,19.44 5.127,19.91 C5.268,20.078 5.422,20.232 5.59,20.373 C6.06,20.767 6.68,21.001 7.704,21.124 C8.746,21.249 10.102,21.25 12,21.25 C13.898,21.25 15.255,21.249 16.296,21.124 C17.32,21.001 17.94,20.767 18.41,20.373 C18.578,20.232 18.732,20.078 18.873,19.91 C19.267,19.44 19.501,18.82 19.624,17.796 C19.749,16.754 19.75,15.398 19.75,13.5 L19.75,10.5 C19.75,8.602 19.749,7.246 19.624,6.204 C19.501,5.18 19.267,4.56 18.873,4.09 C18.732,3.922 18.578,3.768 18.41,3.627 C17.94,3.233 17.32,2.999 16.296,2.876 C15.255,2.751 13.898,2.75 12,2.75 C10.102,2.75 8.746,2.751 7.704,2.876 Z M7.75,15 C7.75,12.653 9.653,10.75 12,10.75 C14.347,10.75 16.25,12.653 16.25,15 C16.25,17.347 14.347,19.25 12,19.25 C9.653,19.25 7.75,17.347 7.75,15 Z M12,12.25 C10.481,12.25 9.25,13.481 9.25,15 C9.25,16.519 10.481,17.75 12,17.75 C13.519,17.75 14.75,16.519 14.75,15 C14.75,13.481 13.519,12.25 12,12.25 Z M12,4.75 C13.243,4.75 14.25,5.757 14.25,7 C14.25,8.243 13.243,9.25 12,9.25 C10.757,9.25 9.75,8.243 9.75,7 C9.75,5.757 10.757,4.75 12,4.75 Z M11.25,7 C11.25,7.414 11.586,7.75 12,7.75 C12.414,7.75 12.75,7.414 12.75,7 C12.75,6.586 12.414,6.25 12,6.25 C11.586,6.25 11.25,6.586 11.25,7 Z"></path></svg>
+            <h3 class="service__title">Sonido</h3>
+            <p class="service__text">Equipamiento profesional y soluciones de audio para que cada palabra, canción y momento se escuche como debe.</p>
+          </li>
+          <li class="service" style="--i:1">
+            <svg class="service__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 1.5C16.3523 1.5 19.25 5.05712 19.25 9.25C19.25 11.5101 18.3534 13.1262 17.3076 14.3984C16.9611 14.82 16.7136 15.1211 16.5322 15.3584C16.3489 15.5983 16.2623 15.7362 16.2178 15.8301C16.1085 16.0606 16.0462 16.3444 15.8809 17.1709L15.75 17.8242V18.75C15.75 20.8211 14.0711 22.5 12 22.5C9.92893 22.5 8.25 20.8211 8.25 18.75V17.8242L8.00098 16.5801C7.88068 15.9786 7.84232 15.8178 7.77734 15.6885C7.71326 15.561 7.58393 15.4071 7.10938 14.8809C5.90354 13.5438 4.75 11.8135 4.75 9.25C4.75 5.05712 7.64765 1.5 12 1.5ZM9.75 18.75C9.75 19.9926 10.7574 21 12 21C13.2426 21 14.25 19.9926 14.25 18.75V18.5H9.75V18.75ZM12 3C8.62036 3 6.25 5.7335 6.25 9.25C6.25 11.2923 7.14203 12.6787 8.22266 13.877C8.62815 14.3266 8.93895 14.6609 9.11719 15.0156C9.29445 15.3685 9.36807 15.7681 9.47168 16.2861L9.61426 17H14.3857L14.4102 16.877C14.5597 16.1293 14.6548 15.6253 14.8623 15.1875C14.9762 14.9473 15.1407 14.709 15.3398 14.4482C15.5413 14.1846 15.8088 13.8594 16.1484 13.4463C17.0508 12.3485 17.75 11.058 17.75 9.25C17.75 5.7335 15.3796 3 12 3ZM2.93066 12.7617C3.31368 12.6045 3.75176 12.7879 3.90918 13.1709C4.06631 13.5538 3.88373 13.9919 3.50098 14.1494L2.78711 14.4424C2.40409 14.5998 1.96617 14.4171 1.80859 14.0342C1.65113 13.6511 1.83377 13.2132 2.2168 13.0557L2.93066 12.7617ZM20.0928 13.0332C20.2503 12.6503 20.6883 12.4676 21.0713 12.625L21.7852 12.918C22.1681 13.0755 22.3508 13.5144 22.1934 13.8975C22.0358 14.2801 21.5977 14.4628 21.2148 14.3057L20.501 14.0127C20.1179 13.8552 19.9354 13.4163 20.0928 13.0332ZM10.7822 4.68262C11.1779 4.56128 11.5979 4.7831 11.7197 5.17871C11.8414 5.57427 11.6189 5.99401 11.2236 6.11621C10.2433 6.41804 9.47587 7.28412 9.29395 8.37305C9.22574 8.78147 8.8381 9.05725 8.42969 8.98926C8.02143 8.92082 7.74535 8.53433 7.81348 8.12598C8.08635 6.49235 9.24429 5.15611 10.7822 4.68262ZM1.80859 3.17188C1.96622 2.78912 2.40419 2.60635 2.78711 2.76367L3.50098 3.05664C3.88398 3.21417 4.06664 3.65307 3.90918 4.03613C3.75162 4.41895 3.31361 4.60159 2.93066 4.44434L2.2168 4.15137C1.83375 3.99388 1.65119 3.55495 1.80859 3.17188ZM21.2148 2.62695C21.5979 2.46963 22.0359 2.65212 22.1934 3.03516C22.3507 3.41808 22.1679 3.85605 21.7852 4.01367L21.0713 4.30762C20.6882 4.46502 20.2503 4.28142 20.0928 3.89844C19.9354 3.51536 20.1179 3.07738 20.501 2.91992L21.2148 2.62695Z"></path></svg>
+            <h3 class="service__title">Iluminación</h3>
+            <p class="service__text">Diseñamos ambientes y puestas de luz que transforman espacios y acompañan cada momento del evento.</p>
+          </li>
+          <li class="service" style="--i:2">
+            <svg class="service__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25C17.3848 2.25 21.75 6.61522 21.75 12C21.75 13.5411 21.3136 15.687 20.7969 17.2373C20.7719 17.3122 20.7326 17.3778 20.6885 17.4385C20.6584 17.6016 20.6189 17.7649 20.5654 17.9268L20.1279 19.2529C19.4975 21.1619 17.4427 22.2007 15.5361 21.5654C15.5172 21.5591 15.4979 21.5518 15.4795 21.5439C15.0985 21.3817 14.7662 21.0848 14.5469 20.7432C14.3299 20.4051 14.1643 19.9254 14.2988 19.415L14.3164 19.3594L16.0537 14.3682L16.0654 14.3379C16.3964 13.5049 17.3121 13.1631 18.0547 13.2744L18.2012 13.3027L18.2637 13.3203C18.9578 13.5519 19.5348 13.9736 19.958 14.5078C20.1361 13.6067 20.25 12.7113 20.25 12C20.25 7.44365 16.5563 3.75 12 3.75C7.44365 3.75 3.75 7.44365 3.75 12C3.75 12.7112 3.86297 13.6067 4.04102 14.5078C4.46436 13.9732 5.04272 13.552 5.7373 13.3203C5.75767 13.3135 5.77894 13.3077 5.7998 13.3027C6.51604 13.1312 7.45684 13.4098 7.8623 14.1777L7.93555 14.3379L7.94727 14.3682L9.68457 19.3594C9.69092 19.3776 9.69723 19.3964 9.70215 19.415C9.83664 19.9254 9.67101 20.4051 9.4541 20.7432C9.23476 21.0849 8.90253 21.3816 8.52148 21.5439C8.50304 21.5518 8.48385 21.5591 8.46484 21.5654C6.55817 22.2009 4.50356 21.162 3.87305 19.2529L3.43555 17.9268C3.38217 17.7651 3.34061 17.6024 3.31055 17.4395C3.26641 17.3788 3.22811 17.3123 3.20312 17.2373C2.68637 15.687 2.25 13.5411 2.25 12C2.25 6.61522 6.61522 2.25 12 2.25ZM17.8252 14.7568C17.7549 14.7463 17.6649 14.755 17.583 14.791C17.4979 14.8285 17.4688 14.8722 17.4609 14.8887L15.75 19.7998C15.7521 19.8177 15.7629 19.8625 15.8086 19.9336C15.8736 20.0348 15.9685 20.1122 16.0449 20.1514C17.1495 20.4992 18.3351 19.8967 18.7031 18.7822L19.1416 17.4561C19.5097 16.341 18.9173 15.1431 17.8252 14.7568ZM6.1748 14.7568C5.08301 15.1433 4.49131 16.3412 4.85938 17.4561L5.29785 18.7822C5.66589 19.8965 6.85069 20.4988 7.95508 20.1514C8.03165 20.1123 8.12718 20.0352 8.19238 19.9336C8.238 19.8625 8.24795 19.8177 8.25 19.7998L6.53906 14.8887C6.53103 14.872 6.50241 14.8283 6.41797 14.791C6.33572 14.7548 6.24526 14.7461 6.1748 14.7568Z"></path></svg>
+            <h3 class="service__title">Disc Jockey</h3>
+            <p class="service__text">Música y entretenimiento adaptados a cada evento, su público y cada momento de la celebración.</p>
+          </li>
+          <li class="service" style="--i:3">
+            <svg class="service__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12,2.75 C13.859,2.75 15.644,2.934 17.303,3.272 L17.431,3.298 C19.325,3.683 20.588,3.94 21.676,5.339 C22.752,6.723 22.751,8.327 22.75,10.812 L22.75,10.812 L22.75,11.036 L22.75,12.964 L22.75,13.188 L22.75,13.188 C22.751,15.673 22.752,17.277 21.676,18.661 C20.588,20.06 19.325,20.317 17.431,20.702 L17.303,20.728 C15.644,21.066 13.859,21.25 12,21.25 C10.142,21.25 8.356,21.066 6.697,20.728 L6.57,20.702 C4.675,20.317 3.413,20.06 2.325,18.661 C1.249,17.277 1.249,15.673 1.25,13.188 L1.25,12.964 L1.25,11.036 L1.25,10.812 C1.249,8.327 1.249,6.723 2.325,5.339 C3.413,3.94 4.675,3.683 6.57,3.298 L6.697,3.272 C8.356,2.934 10.142,2.75 12,2.75 Z M6.996,4.742 C4.944,5.16 4.23,5.333 3.509,6.26 C2.784,7.192 2.75,8.239 2.75,11.036 L2.75,12.964 C2.75,15.761 2.784,16.808 3.509,17.74 C4.23,18.667 4.944,18.84 6.996,19.258 C8.554,19.576 10.239,19.75 12,19.75 C13.761,19.75 15.446,19.576 17.004,19.258 C19.056,18.84 19.77,18.667 20.492,17.74 C21.216,16.808 21.25,15.761 21.25,12.964 L21.25,11.036 C21.25,8.239 21.216,7.192 20.492,6.26 C19.77,5.333 19.056,5.16 17.004,4.742 C15.446,4.424 13.761,4.25 12,4.25 C10.239,4.25 8.554,4.424 6.996,4.742 Z M13.848,9.142 C14.603,9.558 15.226,9.901 15.674,10.219 C16.123,10.538 16.55,10.933 16.691,11.509 C16.77,11.832 16.77,12.168 16.691,12.491 C16.55,13.067 16.123,13.462 15.674,13.781 C15.226,14.099 14.603,14.443 13.848,14.858 L13.767,14.903 C12.942,15.358 12.268,15.729 11.713,15.959 C11.149,16.192 10.571,16.341 9.983,16.187 C9.649,16.099 9.335,15.944 9.067,15.727 C8.574,15.329 8.4,14.759 8.324,14.185 C8.25,13.629 8.25,12.911 8.25,12.054 L8.25,11.947 C8.25,11.089 8.25,10.371 8.324,9.815 C8.4,9.241 8.574,8.671 9.067,8.273 C9.335,8.056 9.649,7.901 9.983,7.813 C10.571,7.659 11.149,7.808 11.713,8.041 C12.268,8.271 12.942,8.642 13.767,9.097 Z M10.363,9.264 C10.226,9.3 10.106,9.362 10.01,9.439 C9.964,9.476 9.869,9.575 9.811,10.013 C9.752,10.458 9.75,11.075 9.75,12 C9.75,12.925 9.752,13.542 9.811,13.987 C9.869,14.425 9.964,14.524 10.01,14.561 C10.106,14.639 10.226,14.7 10.363,14.736 C10.47,14.764 10.67,14.767 11.139,14.573 C11.607,14.379 12.208,14.049 13.083,13.567 C13.889,13.123 14.436,12.82 14.806,12.558 C15.184,12.29 15.226,12.164 15.234,12.134 C15.256,12.046 15.256,11.955 15.234,11.866 C15.226,11.836 15.184,11.71 14.806,11.442 C14.436,11.18 13.889,10.877 13.083,10.433 C12.208,9.951 11.607,9.621 11.139,9.427 C10.67,9.233 10.47,9.236 10.363,9.264 Z"></path></svg>
+            <h3 class="service__title">Video</h3>
+            <p class="service__text">Soluciones visuales de alto impacto para contenidos, presentaciones y puestas en escena.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="work panel" id="trabajos" aria-labelledby="work-title" data-work>
+      <div class="work__pin" data-work-pin>
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="work-title">Nuestro trabajo, en escena</h2>
+          <p class="section-lead">Desde grandes celebraciones hasta eventos corporativos. Cada proyecto tiene su puesta en escena.</p>
+        </header>
+
+        <div class="work__viewport" data-work-viewport data-reveal>
+          <ul class="work__track" data-work-track>
+          <li class="work__item" style="--i:0">
+            <picture class="work__media">
+              <source type="image/avif" srcset="assets/trabajos/01-img-01.avif">
+              <img src="assets/trabajos/01-img-01.jpg" alt="Mujer sirviendo champagne sobre una torre de copas, en blanco y negro." width="540" height="960" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="work__item" style="--i:1">
+            <video class="work__media" muted loop playsinline preload="none" disablepictureinpicture
+                   poster="assets/trabajos/02-video-01-poster.jpg" aria-label="Momentos de una fiesta: bola de espejos, invitados bailando y luces.">
+              <source src="assets/trabajos/02-video-01.webm" type='video/webm; codecs="av01.0.05M.08"'>
+              <source src="assets/trabajos/02-video-01.mp4" type="video/mp4">
+            </video>
+          </li>
+          <li class="work__item" style="--i:2">
+            <picture class="work__media">
+              <source type="image/avif" srcset="assets/trabajos/03-img-04.avif">
+              <img src="assets/trabajos/03-img-04.jpg" alt="Colación de grados: egresados con birrete frente a un escenario con pantalla LED." width="540" height="960" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="work__item" style="--i:3">
+            <video class="work__media" muted loop playsinline preload="none" disablepictureinpicture
+                   poster="assets/trabajos/04-video-03-poster.jpg" aria-label="Montaje técnico: parlantes colgados y armado de escenario.">
+              <source src="assets/trabajos/04-video-03.webm" type='video/webm; codecs="av01.0.05M.08"'>
+              <source src="assets/trabajos/04-video-03.mp4" type="video/mp4">
+            </video>
+          </li>
+          <li class="work__item" style="--i:4">
+            <picture class="work__media">
+              <source type="image/avif" srcset="assets/trabajos/05-img-05.avif">
+              <img src="assets/trabajos/05-img-05.jpg" alt="Operador trabajando en una consola de sonido digital durante un evento." width="540" height="960" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="work__item" style="--i:5">
+            <video class="work__media" muted loop playsinline preload="none" disablepictureinpicture
+                   poster="assets/trabajos/06-video-02-poster.jpg" aria-label="Conferencia: orador con micrófono de vincha y público frente a una pantalla.">
+              <source src="assets/trabajos/06-video-02.webm" type='video/webm; codecs="av01.0.05M.08"'>
+              <source src="assets/trabajos/06-video-02.mp4" type="video/mp4">
+            </video>
+          </li>
+          <li class="work__item" style="--i:6">
+            <picture class="work__media">
+              <source type="image/avif" srcset="assets/trabajos/07-img-02.avif">
+              <img src="assets/trabajos/07-img-02.jpg" alt="Tres hombres posando frente a una pantalla LED curva con logos de marcas de autos." width="540" height="960" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          <li class="work__item" style="--i:7">
+            <picture class="work__media">
+              <source type="image/avif" srcset="assets/trabajos/08-img-03.avif">
+              <img src="assets/trabajos/08-img-03.jpg" alt="Técnico de Suarez Eventos junto a una consola de iluminación en un salón." width="540" height="960" loading="lazy" decoding="async">
+            </picture>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients" id="clientes" aria-labelledby="clients-title">
+      <header class="section-head" data-reveal>
+        <h2 class="section-title" id="clients-title">Grandes eventos. Grandes relaciones.</h2>
+        <p class="section-lead">La confianza de quienes nos eligen es el mejor reflejo de nuestro trabajo.</p>
+      </header>
+
+      <!-- Logos: assets/brands/*.svg en blanco; --k iguala el peso visual
+           (alto × √(3,5 ÷ proporción del logo)). Orden: alternan compactos y
+           anchos, y no quedan juntas dos marcas del mismo rubro. -->
+      <div class="clients__rows" data-marquee-group>
+        <div class="marquee" data-marquee="1">
+          <ul class="marquee__track comments" aria-label="Testimonios">
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/01-catalina.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Catalina</strong> Quedó soñado ❤️ muchas gracias por el trabajo y la dedicación que hicieron que salga todo tan lindo.</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/02-lucia.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Lucia</strong> Chicos impresionante todo 🙌</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/03-charly.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Charly</strong> Como la rompieron toda 👏 gracias por todo</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/04-noelia.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Noelia</strong> Quedó hermoso todo genial !! Gracias <a class="comment__mention" href="https://www.instagram.com/suarezeventos/" target="_blank" rel="noopener">@suarezeventos<span class="visually-hidden"> (Instagram, se abre en otra pestaña)</span></a> por crear un cumple especial diferente 🥳</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/05-fer.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Fer</strong> Todavía no puedo superarlo! Que equipazo 🔥</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/06-valen.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Valen</strong> Noche inolvidable!! Unos genios todos ❤️</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/07-muriel.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Muriel</strong> Que fiesta hermosa 😍❤️</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/08-silvia.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Silvia</strong> excelente todo!! Unos profesionales de lujo 🙌❤️</p>
+            </li>
+            <li class="comment">
+              <img class="comment__avatar" src="assets/avatar/09-pablo.jpg" alt="" width="150" height="150" decoding="async">
+              <p class="comment__text"><strong class="comment__user">Pablo</strong> Que equipazo de trabajo!!! Un lujo total!!</p>
+            </li>
+          </ul>
+        </div>
+        <div class="marquee" data-marquee="-1">
+          <ul class="marquee__track logos" aria-label="Marcas que confían en nosotros">
+            <li class="logo"><img class="logo__img" src="assets/brands/nike.svg" alt="Nike" width="130" height="68" style="--k:1.353" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/booking.svg" alt="Booking.com" width="234" height="38" style="--k:0.754" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/brahma.svg" alt="Brahma" width="128" height="67" style="--k:1.354" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/santander.svg" alt="Santander" width="239" height="42" style="--k:0.784" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/chevrolet.svg" alt="Chevrolet" width="161" height="70" style="--k:1.234" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/campari.svg" alt="Campari" width="224" height="47" style="--k:0.857" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/budweiser.svg" alt="Budweiser" width="211" height="69" style="--k:1.070" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/hsbc.svg" alt="HSBC" width="256" height="66" style="--k:0.950" decoding="async"></li>
+            <li class="logo"><img class="logo__img" src="assets/brands/cinzano.svg" alt="Cinzano" width="229" height="47" style="--k:0.848" decoding="async"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="contact__card" data-reveal>
+        <div class="contact__info">
+          <header class="section-head contact__head">
+            <h2 class="section-title" id="contact-title">Tu próximo evento empieza acá.</h2>
+            <p class="section-lead">Contanos qué estás planeando. Tenemos el equipo, la experiencia y la tecnología para hacerlo posible.</p>
+          </header>
+
+          <a class="contact__whatsapp" href="https://wa.me/5492235499708" target="_blank" rel="noopener">
+            <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+            <span class="contact__label">WhatsApp</span>
+            <span class="contact__value">223 549-9708</span>
+            <span class="visually-hidden"> (se abre en otra pestaña)</span>
+          </a>
+
+          <ul class="contact__social">
+            <li><a class="contact__icon" href="mailto:suarezeventosmdp@gmail.com" aria-label="Email: suarezeventosmdp@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.8 6.5 8.2 6.2 8.2-6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="contact__icon" href="https://www.instagram.com/suarezeventos/" target="_blank" rel="noopener" aria-label="Instagram (se abre en otra pestaña)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+            <li><a class="contact__icon" href="https://web.facebook.com/SuarezEventosMDP" target="_blank" rel="noopener" aria-label="Facebook (se abre en otra pestaña)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- Formulario provisorio: todavía no envía. Conectarlo cuando haya dominio (ver js/contact.js). -->
+        <form class="contact__form" data-contact-form novalidate>
+          <div class="field">
+            <label class="field__label" for="cf-name">Nombre</label>
+            <input class="field__input" id="cf-name" name="nombre" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-email">Email</label>
+            <input class="field__input" id="cf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-phone">Teléfono</label>
+            <input class="field__input" id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-message">Mensaje</label>
+            <textarea class="field__input field__input--area" id="cf-message" name="mensaje" rows="5" required></textarea>
+          </div>
+          <button class="contact__submit" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <!-- PENDIENTE: linkear a la web de menda cuando esté la URL -->
+    <span class="site-footer__credit">
+      <img src="assets/designed-by-menda.svg" alt="Designed by menda" width="290" height="36" loading="lazy" decoding="async">
+    </span>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/encendido.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/stack.js"></script>
+  <script src="js/work.js"></script>
+  <script src="js/marquee.js"></script>
+  <script src="js/anchors.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

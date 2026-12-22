@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Clientes — "Grandes eventos. Grandes relaciones."
+   Sigue a Trabajos en el mismo fondo negro (no se apila). Dos filas en loop
+   continuo, en sentidos opuestos. El scroll solo las inclina: rectas hasta
+   que la sección pasa el centro de la pantalla, levemente torcidas al irse
+   (js/marquee.js).
+   ========================================================================== */
+
+.clients {
+  position: relative;
+  z-index: 20;                     /* por encima del hero fijo, como los paneles */
+  padding: var(--section-pad-y) 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  overflow: hidden;                /* las filas son más anchas que la pantalla */
+  overflow: clip;
+}
+
+.clients__rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.5vw, 48px);
+  margin-top: clamp(56px, 7vw, 104px);
+  /* Más ancho que la pantalla: al inclinarse no se ven las puntas */
+  width: 120vw;
+  margin-left: -10vw;
+  transform-origin: 50% 50%;
+}
+
+.marquee__track {
+  display: flex;
+  gap: var(--marquee-gap);
+  width: max-content;
+  list-style: none;
+}
+
+/* ---------- Testimonios con estética de comentario ---------- */
+
+.comment {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 14px;
+  /* Ancho según el texto, hasta un máximo: los cortos quedan compactos y los
+     largos entran en dos líneas */
+  width: max-content;
+  max-width: var(--comment-width);
+  padding: 20px 22px;
+  border-radius: var(--card-radius);
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.comment__avatar {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #262626;
+}
+
+.comment__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;           /* nunca más de dos líneas */
+  line-clamp: 2;
+  align-self: center;
+  overflow: hidden;
+  font-size: var(--text-small);
+  line-height: var(--text-small-line);
+  color: var(--color-ink);
+}
+
+.comment__user {
+  margin-right: 6px;
+  font-weight: 600;
+}
+
+.comment__mention {
+  color: #8fb8ff;                  /* como una mención en Instagram */
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--dur-slow) var(--ease-out);
+}
+
+.comment__mention:hover { background-size: 100% 1px; }
+
+
+/* ---------- Logos ---------- */
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: calc(var(--logo-height) + 32px);
+  padding: 0 clamp(20px, 2.5vw, 40px);
+}
+
+/* Logos en blanco (vienen así en el SVG). Mismo peso visual, no mismo alto:
+   uno muy ancho a igual altura se vería enorme al lado de uno compacto.
+   --k (en el HTML) = √(3,5 ÷ proporción ancho/alto del logo). */
+.logo__img {
+  display: block;
+  height: calc(var(--logo-height) * var(--k, 1));
+  width: auto;
+  opacity: .72;
+}
+
+/* ---------- Con JS: loop continuo ---------- */
+
+.js .clients__rows,
+.js .marquee__track { will-change: transform; }
+
+/* Sin JS o con reduced motion: filas quietas, centradas */
+.marquee { display: flex; justify-content: center; }
+.js .marquee { justify-content: flex-start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .marquee { justify-content: center; }
+  .clients__rows { width: auto; margin-left: 0; }
+}
+
+/* Mobile: cards más angostas. El texto entra completo (hasta 4 líneas) */
+@media (max-width: 599.98px) {
+  .comment { gap: 12px; padding: 16px 18px; }
+  .comment__avatar { width: 36px; height: 36px; }
+  .comment__text { -webkit-line-clamp: 4; line-clamp: 4; }
+}

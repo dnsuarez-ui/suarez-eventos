@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Intro
+   Con JS, <html> arranca con .is-intro: solo se ve el logo centrado.
+   En .is-ready el logo se apaga, el hero se enciende desde negro (js/hero.js)
+   y el header y #EventMakers entran escalonados mientras la foto se enciende.
+   ========================================================================== */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;          /* por encima de todo, incluso de los paneles */
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.intro__logo {
+  display: block;
+  width: var(--intro-logo-width);
+  height: auto;
+  animation: fade-in var(--dur-slower) var(--ease-out) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Se apaga: baja de intensidad como la foto en cada transición */
+.is-ready .intro {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--intro-logo-out, 600ms) var(--ease-in),
+    visibility 0s linear var(--intro-logo-out, 600ms);
+}
+
+html:not(.js) .intro,
+.is-settled .intro { display: none; }
+
+/* Mientras tanto, el resto espera */
+.is-intro .site-header__logo,
+.is-intro .site-nav li,
+.is-intro .site-header__cta,
+.is-intro .site-header__toggle,
+.is-intro .hero__tag {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.is-intro .hero__word,
+.is-intro .hero__phrase,
+.is-intro .hero__layer { visibility: hidden; }
+
+/* Entrada escalonada del header y #EventMakers, con la foto ya encendiéndose */
+.is-ready:not(.is-settled) .site-header__logo,
+.is-ready:not(.is-settled) .site-nav li,
+.is-ready:not(.is-settled) .site-header__cta,
+.is-ready:not(.is-settled) .site-header__toggle,
+.is-ready:not(.is-settled) .hero__tag {
+  transition:
+    opacity var(--dur-slower) var(--ease-out),
+    transform var(--dur-slower) var(--ease-out);
+  transition-delay: calc(var(--intro-header-delay, 1200ms) + var(--i, 0) * var(--intro-stagger, 80ms));
+}
+
+/* Orden de entrada: logo, links del nav, #EventMakers al final */
+.site-header__logo { --i: 0; }
+.site-nav li { --i: calc(var(--n, 0) + 1); }
+.site-header__cta { --i: 3; }       /* después de los links */
+.site-header__toggle { --i: 1; }
+.hero__tag { --i: 6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-intro .site-header__logo,
+  .is-intro .site-nav li,
+  .is-intro .site-header__cta,
+  .is-intro .site-header__toggle,
+  .is-intro .hero__tag { transform: none; }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  /* Queda fijo arriba mientras la sección siguiente (.panel) sube y lo tapa. */
+  position: sticky;
+  top: 0;
+  height: 100vh;        /* respaldo */
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--color-bg);
+  isolation: isolate;
+}
+
+/* ---------- Fotos ---------- */
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__media picture { display: contents; }
+
+.hero__layer,
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero__layer {
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform-origin: 50% 50%;   /* acercamiento lento en el fundido sin WebGL */
+}
+
+/* Capas del fundido sin WebGL / movimiento reducido */
+.hero__layer--stack { opacity: 0; }
+
+.hero__canvas {
+  z-index: 3;
+  opacity: 0;           /* aparece cuando dibujó el primer cuadro */
+}
+
+.hero__canvas.is-active { opacity: 1; }
+
+/* Degradés de contraste: abajo, izquierda y un poco arriba */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, var(--shade-bottom)) 0%, rgba(0, 0, 0, 0) 50%),
+    linear-gradient(to right, rgba(0, 0, 0, var(--shade-left)) 0%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(to bottom, rgba(0, 0, 0, var(--shade-top)) 0%, rgba(0, 0, 0, 0) 22%);
+}
+
+/* ---------- Textos ---------- */
+
+.hero__bottom {
+  position: absolute;
+  left: var(--space-edge);
+  right: var(--space-edge);
+  bottom: var(--space-bottom);
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;           /* js/hero.js ajusta el margen para alinear las bases */
+  justify-content: space-between;
+  gap: var(--space-gap);
+}
+
+.hero__word {
+  position: relative;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-word);
+  line-height: var(--text-word-line);
+  letter-spacing: -0.01em;
+  color: var(--color-brand);
+  white-space: nowrap;
+  padding-right: .08em;            /* que la itálica no se corte */
+}
+
+/* Capa de destello: las mismas letras, superpuestas, con un brillo sutil.
+   Solo se anima su opacidad: el brillo no se repinta en cada cuadro
+   (animar text-shadow sí lo haría). Intensidad en tokens: --glow-*. */
+.hero__word-glow {
+  position: absolute;
+  inset: 0;
+  padding-right: .08em;
+  color: var(--color-brand);
+  text-shadow: 0 0 var(--glow-blur) var(--glow-color);
+  pointer-events: none;
+}
+
+.hero__word-glow > span {
+  opacity: 0;
+  will-change: opacity;
+}
+
+html:not(.js) .hero__word-glow { display: none; }
+
+.hero__text {
+  flex: 0 0 auto;
+  width: var(--text-block-width);
+  max-width: 100%;
+  font-size: var(--text-body);
+  line-height: var(--text-body-line);
+  color: var(--color-ink);
+}
+
+.hero__tag { font-weight: 600; }
+
+/* ---------- Pausa / reproducción ---------- */
+
+.hero__pause {
+  position: absolute;
+  right: calc(var(--space-edge) - 10px);
+  bottom: 18px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-ink);
+  opacity: .75;
+  cursor: pointer;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+  animation: fade-in var(--dur-slow) var(--ease-out) both;
+}
+
+.hero__pause:hover,
+.hero__pause:focus-visible { opacity: 1; }
+
+.hero__pause:focus-visible { border-radius: 50%; }
+
+.hero__pause-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.hero__pause-icon--play,
+.hero__pause.is-paused .hero__pause-icon--pause { display: none; }
+
+.hero__pause.is-paused .hero__pause-icon--play { display: block; }
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 767.98px) {
+  .hero__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+}

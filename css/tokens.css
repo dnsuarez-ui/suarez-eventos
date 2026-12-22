@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Tokens de diseño — Suarez Eventos
+   Todo lo visual que se ajusta seguido vive acá.
+   Los tiempos del slideshow y de la intro están en js/config.js.
+   ========================================================================== */
+
+:root {
+  /* Colores */
+  --color-brand: #EE3424;        /* rojo de marca */
+  --color-ink: #F4EFE9;          /* texto claro */
+  --color-bg: #000;              /* fondo */
+  --color-on-brand: #FFFFFF;     /* texto sobre el rojo de marca */
+  --color-about-bg: #D92B1C;     /* fondo de Nosotros/Servicios: rojo de marca apenas más oscuro,
+                                    para que el texto blanco chico cumpla WCAG AA (4,87:1) */
+
+  /* Tipografías (alojadas en assets/fonts, ver css/fonts.css) */
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Tamaños de texto */
+  --text-word: clamp(64px, 10vw, 144px);    /* palabra grande del hero */
+  --text-word-line: 1;
+  --text-body: clamp(16px, 1.15vw, 17px);   /* bloque #EventMakers */
+  --text-body-line: 1.35;
+  --text-nav: 20px;
+  --text-menu: 40px;                         /* links del menú mobile abierto */
+  --text-statement: clamp(28px, 3.5vw, 56px); /* frase de Nosotros */
+  --text-statement-line: 1.18;
+  --text-service: clamp(26px, 2.5vw, 36px);   /* títulos de servicios */
+  --text-small: 15px;                        /* descripciones de servicios */
+  --text-small-line: 1.4;
+  --text-title: clamp(36px, 4.4vw, 72px);     /* títulos de sección (sans) */
+  --text-title-line: 1.05;
+  --text-lead: clamp(17px, 1.4vw, 21px);      /* bajadas */
+  --text-lead-line: 1.4;
+
+  /* Espaciados */
+  --space-edge: 48px;          /* margen lateral */
+  --space-top: 32px;           /* margen superior del header */
+  --header-row: 48px;          /* alto de la fila del header (logo y nav centrados en ella) */
+  --header-pad-floating: 12px; /* aire arriba y abajo del header cuando reaparece al subir */
+  --header-glass: rgba(0, 0, 0, .4);         /* tinte del header vidrio (sobre foto o rojo) */
+  --header-blur: 18px;
+  --header-glass-brand: rgba(0, 0, 0, .12);  /* sobre el rojo: apenas tintado, con logo blanco */
+  --space-bottom: 80px;        /* distancia de la palabra al borde inferior */
+  --space-gap: 32px;           /* separación palabra / bloque de texto */
+  --text-block-width: 300px;   /* ancho del bloque de texto */
+  --logo-width: 120px;
+  --tap-size: 44px;            /* tamaño mínimo de botones táctiles */
+  --section-pad-y: clamp(96px, 11vw, 176px);  /* aire arriba y abajo de cada sección */
+  --icon-size: 36px;
+  --card-radius: 16px;
+  --card-pad: clamp(24px, 2.2vw, 32px);
+  --card-gap: clamp(12px, 1.4vw, 20px);
+  --panel-radius: 16px;        /* esquinas superiores de cada sección que sube sobre el hero */
+
+  /* Trabajos: galería 9:16 que se desplaza en horizontal con el scroll */
+  --work-visible: 4.4;         /* cuántas piezas entran a lo ancho (la fracción es el "pedazo" de la siguiente) */
+  --work-gap: 24px;
+  --work-radius: 12px;
+  --work-drift-dur: 9s;        /* Ken Burns de las fotos: duración de la ida (y de la vuelta) */
+  --work-drift-scale: 1.18;    /* acercamiento máximo de las fotos */
+  --color-muted: rgba(244, 239, 233, .68);    /* texto secundario sobre negro (≈ 10:1) */
+
+  /* Clientes: dos filas en loop continuo; el scroll solo las inclina al salir */
+  --marquee-gap: clamp(16px, 2vw, 32px);
+  --comment-width: min(560px, 86vw);  /* ancho máximo de un testimonio */
+  --logo-height: clamp(28px, 2.6vw, 40px);
+  --marquee-speed: 48;         /* px por segundo del loop continuo */
+  --marquee-tilt: 2.5deg;      /* inclinación al irse la sección (0 hasta que pasa el centro de la pantalla) */
+
+  /* Intro */
+  --intro-logo-width: clamp(220px, 24vw, 340px);   /* logo centrado mientras carga */
+
+  /* Glow de las letras al encenderse (sutil, nunca neón).
+     La duración está en js/config.js → text.letter */
+  --glow-blur: 20px;
+  --glow-color: rgba(238, 52, 36, .6);
+
+  /* Revelado al hacer scroll: opacidad de las palabras todavía "apagadas" */
+  --reveal-dim: 0.3;
+
+  /* Degradés de contraste sobre las fotos (0 = nada, 1 = negro pleno) */
+  --shade-bottom: 0.6;
+  --shade-left: 0.45;
+  --shade-top: 0.45;           /* ayuda a leer logo y nav sobre fotos claras */
+
+  /* Movimiento: escala de duraciones */
+  --dur-fast: 150ms;           /* hover, foco */
+  --dur-base: 300ms;           /* menú, cambios de estado */
+  --dur-slow: 600ms;           /* entradas de elementos */
+  --dur-slower: 1000ms;        /* entradas grandes, intro */
+
+  /* Movimiento: curvas */
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);   /* uso general */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);      /* entradas: arrancan rápido y frenan suave */
+  --ease-in: cubic-bezier(.7, 0, .84, 0);       /* salidas: el logo de la intro se apaga */
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1);  /* recorridos */
+
+  /* Foco visible */
+  --focus-ring: 2px solid var(--color-ink);
+  --focus-offset: 4px;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  :root { --work-visible: 3.4; }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --space-edge: 24px;
+    --space-top: 16px;
+    --space-bottom: 96px;      /* deja lugar para el botón de pausa */
+    --space-gap: 16px;
+    --logo-width: 100px;
+    --intro-logo-width: 200px;
+    --work-visible: 1.35;
+  }
+}

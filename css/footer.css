@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Footer — solo el crédito "Designed by menda", centrado.
+   Mismo negro que las secciones de arriba, separado por una línea fina.
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  z-index: 20;                      /* por encima del hero fijo, como las secciones */
+  display: flex;
+  justify-content: center;
+  padding: 40px var(--space-edge);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--color-bg);
+}
+
+.site-footer__credit {
+  display: block;
+  line-height: 0;
+  opacity: 0.7;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.site-footer__credit img {
+  display: block;
+  width: auto;
+  height: 32px;                     /* ≈258px de ancho */
+  max-width: 100%;
+}

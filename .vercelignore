@@ -1,0 +1,6 @@
+# Solo se publica el sitio: index.html, css/, js/ y assets/.
+# Las herramientas quedan en el repo pero no se sirven.
+tools/
+.gitignore
+.vercelignore
+PENDIENTES.md
