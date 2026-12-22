@@ -62,7 +62,7 @@
 
   var label = toggle.querySelector(".site-header__toggle-text");
   var mq = window.matchMedia("(max-width: 767.98px)");
-  var inertTargets = Array.prototype.slice.call(document.querySelectorAll("body > main, body > footer"));
+  var inertTargets = Array.prototype.slice.call(document.querySelectorAll(".skip-link, body > main, body > footer"));
 
   function setOpen(open) {
     toggle.setAttribute("aria-expanded", String(open));
