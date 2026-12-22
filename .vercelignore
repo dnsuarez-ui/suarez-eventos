@@ -4,3 +4,5 @@ tools/
 .gitignore
 .vercelignore
 PENDIENTES.md
+.DS_Store
+**/.DS_Store
