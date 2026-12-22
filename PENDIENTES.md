@@ -9,3 +9,13 @@
       `<span class="site-footer__credit">` por un `<a>` con la URL,
       `target="_blank" rel="noopener"`, y sumar en `css/footer.css`
       `.site-footer__credit:hover { opacity: 1; }` + `:focus-visible`.
+- [ ] **Favicon**: falta el isotipo. En `index.html` reemplazar
+      `<link rel="icon" href="data:,">` (comentario `PENDIENTE`). Ideal: un SVG
+      + `apple-touch-icon` PNG de 180×180.
+- [ ] **Imagen para compartir** (1200×630): guardarla como `assets/og.jpg` y
+      descomentar las etiquetas `og:image` / `twitter:image` en `index.html`.
+- [ ] **Dominio con o sin www**: hoy canonical, Open Graph, datos de
+      LocalBusiness, `robots.txt` y `sitemap.xml` apuntan a
+      `https://suarezeventos.com/`. Si va con www, cambiarlo en esos lugares.
+- [ ] **Al publicar en producción**: confirmar que la raíz *no* tenga el
+      `X-Robots-Tag: noindex` de staging, y actualizar `<lastmod>` del sitemap.
