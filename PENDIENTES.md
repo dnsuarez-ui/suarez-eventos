@@ -15,11 +15,25 @@
 - [ ] **Dominio con o sin www**: hoy canonical, Open Graph, datos de
       LocalBusiness, `robots.txt` y `sitemap.xml` apuntan a
       `https://suarezeventos.com/`. Si va con www, cambiarlo en esos lugares.
-- [ ] **Cuando el cliente dé el OK para Google**: en `index.html` borrar
-      `<meta name="robots" content="noindex">` (línea marcada NOINDEX). Además
-      confirmar que la raíz de producción *no* tenga el `X-Robots-Tag: noindex`
-      de staging, actualizar `<lastmod>` del sitemap y enviar el sitemap en
-      Google Search Console.
+      Hoy el sitio viejo responde en las dos sin redirigir; en Vercel cargar
+      ambos dominios y que uno redirija al otro.
+- [ ] **Pasaje a producción** (hoy en suarezeventos.com está el sitio viejo,
+      en otro hosting con Apache). Respetar este orden: publicar con el
+      `noindex` puesto saca al negocio de Google.
+      1. El cliente aprueba el sitio nuevo.
+      2. En `index.html` borrar `<meta name="robots" content="noindex">`
+         (línea marcada NOINDEX) y actualizar `<lastmod>` del sitemap.
+      3. Conectar el dominio en Vercel (apuntar el DNS) y confirmar que la
+         raíz no tenga el `X-Robots-Tag: noindex` de staging.
+      4. Probar que `https://suarezeventos.com/index.html` redirija a `/`
+         (redirección ya armada en `vercel.json`).
+      5. Enviar el sitemap en Google Search Console.
+      Sitio viejo (revisado 2026-12-22): una sola página, sin robots.txt ni
+      sitemap. Su única URL de página es `/index.html` (redirigida). Sus
+      anclas `#trabajos` y `#contacto` existen igual en el nuevo. Las fotos
+      viejas (`/images/*.jpg`) quedan en 404, que es lo correcto. Tenía Google
+      Analytics viejo (UA-150330400-1, ya discontinuado); el nuevo no tiene
+      analytics.
 - [ ] **Fotos finales del hero** (las actuales son provisorias): cuando el
       cliente las pase, generar las versiones con `bash tools/fotos-hero.sh` y
       revisar el recorte mobile (`-m`) de cada una: detrás de la palabra y la
