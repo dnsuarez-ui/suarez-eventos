@@ -84,7 +84,12 @@
 
   measure();
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", measure);
+  var resizeQueued = false;
+  window.addEventListener("resize", function () {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(function () { resizeQueued = false; measure(); });
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   window.addEventListener("load", measure);
 
