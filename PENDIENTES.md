@@ -1,9 +1,20 @@
 # Pendientes
 
-- [ ] **Formulario de contacto**: ponerlo a andar cuando haya dominio.
-      Hoy es un placeholder: `js/contact.js` frena el envío. Elegir servicio /
-      endpoint y reemplazar ahí el `preventDefault` por el envío real
-      (+ estados de enviando / enviado / error).
+- [ ] **Formulario de contacto: activar el envío.** El código ya está
+      (`api/contact.js` + `js/contact.js`, mismo esquema que menda.agency).
+      Falta configurar:
+      1. En Resend (cuenta de menda): verificar el dominio `menda.agency`
+         (cargar en el DNS los registros que da Resend) y crear una API key.
+      2. En el proyecto de Vercel de este sitio → Settings → Environment
+         Variables: `RESEND_API_KEY` = esa clave (Production y Preview).
+         Opcionales: `CONTACT_FROM` (por defecto
+         `Suarez Eventos web <formulario@menda.agency>`) y `CONTACT_TO`
+         (por defecto `suarezeventosmdp@gmail.com`).
+      3. Redeploy y probar el formulario en staging: tiene que llegar el mail
+         a la casilla, con "Responder a" = quien escribió.
+      4. Más adelante: verificar `suarezeventos.com` en Resend y cambiar
+         `CONTACT_FROM` a una casilla del dominio (llega mejor, sin tocar
+         código).
 - [x] **Footer – "Designed by menda"**: linkearlo a la web de menda.
       En `index.html` (comentario `PENDIENTE` en el footer): cambiar el
       `<span class="site-footer__credit">` por un `<a>` con la URL,

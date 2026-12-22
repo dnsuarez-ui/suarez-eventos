@@ -337,7 +337,7 @@
           </ul>
         </div>
 
-        <!-- Formulario provisorio: todavía no envía. Conectarlo cuando haya dominio (ver js/contact.js). -->
+        <!-- Envía por api/contact.js (función de Vercel + Resend). Ver js/contact.js. -->
         <form class="contact__form" data-contact-form novalidate>
           <div class="field">
             <label class="field__label" for="cf-name">Nombre</label>
@@ -355,7 +355,13 @@
             <label class="field__label" for="cf-message">Mensaje</label>
             <textarea class="field__input field__input--area" id="cf-message" name="mensaje" rows="5" required></textarea>
           </div>
+          <!-- Trampa para bots: oculto para personas y lectores de pantalla -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="cf-web">No completar</label>
+            <input id="cf-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <button class="contact__submit" type="submit">Enviar</button>
+          <p class="contact__status" id="cf-status" role="status" data-contact-status></p>
         </form>
       </div>
     </section>
