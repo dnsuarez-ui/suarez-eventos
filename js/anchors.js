@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Links internos (#servicios, #trabajos, #contacto…).
+   Links internos (#servicios, #trabajos, #contacto…) y el logo (vuelve arriba).
 
    Con el sticky stack el salto nativo del navegador falla: calcula la
    posición del destino como si estuviera pegado, y puede dejarlo tapado por
@@ -68,6 +68,19 @@
 
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    // Logo: ya estamos en la página, así que vuelve arriba en vez de recargarla
+    // (recargar repetiría la intro).
+    var logo = e.target.closest(".site-header__logo");
+    if (logo) {
+      e.preventDefault();
+      requestAnimationFrame(function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        if (location.hash && history.pushState) history.pushState(null, "", location.pathname + location.search);
+      });
+      return;
+    }
+
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
     var id = decodeURIComponent(a.getAttribute("href").slice(1));
