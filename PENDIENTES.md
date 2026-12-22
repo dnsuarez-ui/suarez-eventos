@@ -32,8 +32,8 @@
       sitemap. Su única URL de página es `/index.html` (redirigida). Sus
       anclas `#trabajos` y `#contacto` existen igual en el nuevo. Las fotos
       viejas (`/images/*.jpg`) quedan en 404, que es lo correcto. Tenía Google
-      Analytics viejo (UA-150330400-1, ya discontinuado); el nuevo no tiene
-      analytics.
+      Analytics viejo (UA-150330400-1, ya discontinuado). Decisión: el sitio
+      nuevo no lleva analytics propio; alcanza con los datos de Vercel.
 - [ ] **Fotos finales del hero** (las actuales son provisorias): cuando el
       cliente las pase, generar las versiones con `bash tools/fotos-hero.sh` y
       revisar el recorte mobile (`-m`) de cada una: detrás de la palabra y la
