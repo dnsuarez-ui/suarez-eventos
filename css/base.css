@@ -205,6 +205,22 @@ button:focus-visible {
 
 .site-nav a:hover { background-size: 100% 1px; }
 
+/* Área táctil de al menos --tap-size de alto, sin cambiar lo que se ve
+   (logo, links del nav y Contacto son más bajos que 44 px). */
+.site-nav a { position: relative; }
+
+.site-header__logo::after,
+.site-nav a::after,
+.site-header__cta::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: max(100%, var(--tap-size));
+  transform: translateY(-50%);
+}
+
 /* Contacto: el llamado principal, como botón. Mismo estilo que "Enviar"
    del formulario (rojo #D92B1C, texto blanco con contraste AA). */
 .site-header__cta {
