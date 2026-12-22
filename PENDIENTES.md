@@ -19,3 +19,9 @@
       `https://suarezeventos.com/`. Si va con www, cambiarlo en esos lugares.
 - [ ] **Al publicar en producción**: confirmar que la raíz *no* tenga el
       `X-Robots-Tag: noindex` de staging, y actualizar `<lastmod>` del sitemap.
+- [ ] **Fotos finales del hero** (las actuales son provisorias): cuando el
+      cliente las pase, generar las versiones con `bash tools/fotos-hero.sh` y
+      revisar el recorte mobile (`-m`) de cada una: detrás de la palabra y la
+      frase tiene que quedar una zona oscura. Hoy "Lanzamientos" en mobile no
+      se lee (palabra ~1,1:1, frase ~2,7:1; mínimo 3:1 y 4,5:1) y
+      "Experiencias" está justa.
