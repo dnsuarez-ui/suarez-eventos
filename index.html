@@ -76,6 +76,9 @@
 </head>
 <body>
 
+  <!-- Solo se ve al llegar con Tab: saltea el header -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
   <!-- Intro: logo centrado mientras carga. Se apaga y se enciende el hero. -->
   <div class="intro" aria-hidden="true">
     <img class="intro__logo" src="assets/suarez-eventos-logo.svg" alt="" width="140" height="50">
@@ -101,7 +104,7 @@
     <a class="site-header__cta" href="#contacto">Contacto</a>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="hero" aria-labelledby="hero-title" data-hero>
       <h1 class="visually-hidden" id="hero-title">Suarez Eventos: sonido, iluminación, video y DJ para eventos en Mar del Plata</h1>
 

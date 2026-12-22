@@ -52,6 +52,28 @@ button:focus-visible {
    teclado y lectores de pantalla): no son controles, no llevan anillo. */
 [tabindex="-1"]:focus { outline: none; }
 
+/* Saltar al contenido: fuera de pantalla hasta que recibe el foco */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible { transform: none; }
+
 /* ==========================================================================
    Paneles: secciones que suben y se apilan sobre el hero (Sticky Element).
    Toda sección que va después del hero lleva .panel: fondo propio y una capa
