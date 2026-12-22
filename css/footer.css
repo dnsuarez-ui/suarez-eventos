@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Footer — solo el crédito "Designed by menda", centrado.
+   Footer — solo el crédito "Designed by menda" (link a menda.agency), centrado.
    Mismo negro que las secciones de arriba, separado por una línea fina.
    ========================================================================== */
 
@@ -25,4 +25,20 @@
   width: auto;
   height: 32px;                     /* ≈258px de ancho */
   max-width: 100%;
+}
+
+.site-footer__credit:hover,
+.site-footer__credit:focus-visible { opacity: 1; }
+
+/* Área táctil de --tap-size de alto (el logo mide 32 px), sin cambiar lo que se ve */
+.site-footer__credit { position: relative; }
+
+.site-footer__credit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: max(100%, var(--tap-size));
+  transform: translateY(-50%);
 }
