@@ -22,13 +22,26 @@
 
   /* ---------- Bloques que entran una vez ---------- */
 
+  // Entra cuando se ve el 25 % del bloque, o un 25 % de la pantalla si el
+  // bloque es mucho más alto que ella (si no, en pantallas bajas nunca entraría).
+  // Si ya está en pantalla al cargar, entra enseguida.
+  var REVEAL_AT = 0.25;
+  var seen = [];
+  var steps = [];
+  for (var s = 0; s <= REVEAL_AT + 1e-9; s += 0.025) steps.push(Math.round(s * 1000) / 1000);
+
   var revealIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
+      var first = seen.indexOf(e.target) === -1;
+      if (first) seen.push(e.target);
       if (!e.isIntersecting) return;
+      var enough = e.intersectionRatio >= REVEAL_AT - 1e-3 ||
+        (e.rootBounds && e.intersectionRect.height >= e.rootBounds.height * REVEAL_AT);
+      if (!first && !enough) return;
       e.target.classList.add("is-in");
       revealIO.unobserve(e.target);
     });
-  }, { threshold: 0.25, rootMargin: "0px 0px -10% 0px" });
+  }, { threshold: steps, rootMargin: "0px 0px -10% 0px" });
 
   document.querySelectorAll("[data-reveal]").forEach(function (el) { revealIO.observe(el); });
 
