@@ -2,7 +2,7 @@
    Formulario de contacto.
    Valida acá (nombre, email y mensaje obligatorios) y manda los datos a
    api/contact (función de Vercel que envía el mail con Resend).
-   La URL es relativa: funciona igual en staging (menda.agency/websites/
+   La URL es relativa: funciona igual en staging (www.menda.agency/projects/
    suarez-eventos/, por rewrite) y en la raíz de suarezeventos.com.
    El resultado se anuncia en el párrafo de estado (role="status").
    ========================================================================== */

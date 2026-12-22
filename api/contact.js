@@ -15,7 +15,7 @@
 const TO = process.env.CONTACT_TO || "suarezeventosmdp@gmail.com";
 const FROM = process.env.CONTACT_FROM || "Suarez Eventos web <formulario@menda.agency>";
 const MIN_FILL_MS = 3000;
-// Staging (menda.agency/websites/suarez-eventos/, por rewrite), producción y previews de Vercel
+// Staging (www.menda.agency/projects/suarez-eventos/, por rewrite), producción y previews de Vercel
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?menda\.agency|(www\.)?suarezeventos\.com|[a-z0-9-]+\.vercel\.app)$/;
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
