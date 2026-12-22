@@ -110,7 +110,7 @@
 
     var gl = null;
     try {
-      var attrs = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "high-performance" };
+      var attrs = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "default" };
       gl = canvas.getContext("webgl", attrs) || canvas.getContext("experimental-webgl", attrs);
     } catch (e) { gl = null; }
     if (!gl) return null;
