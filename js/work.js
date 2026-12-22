@@ -88,7 +88,24 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   window.addEventListener("load", measure);
 
-  if (!("IntersectionObserver" in window)) { active = true; return; }
+  // Posters de los videos: van en data-poster para no bajarlos al abrir la
+  // página; se ponen una pantalla antes de que la sección llegue.
+  var videos = Array.prototype.slice.call(section.querySelectorAll("video"));
+  function setPosters() {
+    videos.forEach(function (v) {
+      var p = v.getAttribute("data-poster");
+      if (p) { v.poster = p; v.removeAttribute("data-poster"); }
+    });
+  }
+
+  if (!("IntersectionObserver" in window)) { setPosters(); active = true; return; }
+
+  var posterIO = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    setPosters();
+    posterIO.disconnect();
+  }, { rootMargin: "100% 0px" });
+  posterIO.observe(section);
 
   new IntersectionObserver(function (e) {
     active = e[0].isIntersecting;
@@ -97,7 +114,6 @@
   }).observe(section);
 
   // Videos: play / pause según visibilidad real (incluye el desplazamiento horizontal).
-  var videos = Array.prototype.slice.call(section.querySelectorAll("video"));
   if (!videos.length || reduceMotion) return;
   var vio = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
