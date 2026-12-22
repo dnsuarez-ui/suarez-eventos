@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hero — intro, slideshow, textos que se encienden con la foto, pausa, menú.
+   Hero — intro, slideshow, textos que se encienden con la foto, pausa.
    Lee window.HERO_CONFIG (js/config.js) y usa window.Encendido (js/encendido.js).
 
    Fases:  loading → logoOut → intro → hold ⇄ trans
@@ -627,44 +627,4 @@
       if (renderer && renderer.resize()) render();
     });
   });
-})();
-
-/* ==========================================================================
-   Menú mobile
-   ========================================================================== */
-(function () {
-  "use strict";
-
-  var toggle = document.querySelector("[data-menu-toggle]");
-  var nav = document.querySelector("[data-menu]");
-  if (!toggle || !nav) return;
-
-  var label = toggle.querySelector(".site-header__toggle-text");
-  var mq = window.matchMedia("(max-width: 767.98px)");
-
-  function setOpen(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    if (label) label.textContent = open ? "Cerrar" : "Menú";
-    document.documentElement.classList.toggle("menu-open", open);
-  }
-
-  toggle.addEventListener("click", function () {
-    setOpen(toggle.getAttribute("aria-expanded") !== "true");
-  });
-
-  // Cualquier link del header (nav o botón Contacto) cierra el menú
-  (nav.closest("header") || nav).addEventListener("click", function (e) {
-    if (e.target.closest("a")) setOpen(false);
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-
-  var onChange = function () { if (!mq.matches) setOpen(false); };
-  if (mq.addEventListener) mq.addEventListener("change", onChange); else mq.addListener(onChange);
 })();
