@@ -26,6 +26,12 @@
 
 .about__statement strong { font-weight: 700; }
 
+/* Sobre el rojo, la selección roja no se vería: se invierte */
+.about ::selection {
+  background: var(--color-ink);
+  color: var(--color-brand-strong);
+}
+
 /* ---------- Servicios ---------- */
 
 .about__services {
