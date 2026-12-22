@@ -232,8 +232,8 @@ button:focus-visible {
   margin-left: 32px;
   padding: 0 22px;
   border-radius: 999px;
-  background: var(--color-about-bg);
-  color: #fff;
+  background: var(--color-brand-strong);
+  color: var(--color-on-brand);
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
@@ -246,7 +246,7 @@ button:focus-visible {
     transform var(--dur-fast) var(--ease-standard);
 }
 
-.site-header__cta:hover { background: #c22517; }
+.site-header__cta:hover { background: var(--color-brand-hover); }
 .site-header__cta:active { transform: scale(0.97); }
 
 .site-header__cta:focus-visible {
@@ -257,9 +257,9 @@ button:focus-visible {
 /* Sobre la sección roja el botón rojo se perdería: se invierte */
 .site-header.is-on-brand .site-header__cta {
   background: var(--color-ink);
-  color: var(--color-about-bg);
+  color: var(--color-brand-strong);
 }
-.site-header.is-on-brand .site-header__cta:hover { background: #fff; }
+.site-header.is-on-brand .site-header__cta:hover { background: var(--color-on-brand); }
 
 /* Desktop: nav y botón juntos a la derecha */
 .site-nav { margin-left: auto; }

@@ -10,8 +10,13 @@
   --color-ink: #F4EFE9;          /* texto claro */
   --color-bg: #000;              /* fondo */
   --color-on-brand: #FFFFFF;     /* texto sobre el rojo de marca */
-  --color-about-bg: #D92B1C;     /* fondo de Nosotros/Servicios: rojo de marca apenas más oscuro,
-                                    para que el texto blanco chico cumpla WCAG AA (4,87:1) */
+  --color-brand-strong: #D92B1C; /* rojo de marca apenas más oscuro: con texto blanco chico
+                                    cumple WCAG AA (4,87:1). Botones y fondo de Nosotros */
+  --color-brand-hover: #C22517;  /* hover de los botones rojos */
+  --color-about-bg: var(--color-brand-strong);  /* fondo de Nosotros/Servicios */
+  --color-mention: #8FB8FF;      /* @mención en los testimonios, como en Instagram */
+  --color-placeholder: #141414;  /* fondo de fotos y videos mientras cargan */
+  --color-avatar-bg: #262626;    /* fondo de los avatares mientras cargan */
 
   /* Tipografías (alojadas en assets/fonts, ver css/fonts.css) */
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;

@@ -79,7 +79,7 @@
 a.contact__icon:hover,
 .contact__whatsapp:hover .contact__icon {
   border-color: transparent;
-  background: var(--color-about-bg);
+  background: var(--color-brand-strong);
 }
 
 .contact__icon:focus-visible,
@@ -185,8 +185,8 @@ a.contact__icon:hover,
   padding: 12px 32px;
   border: 0;
   border-radius: 999px;
-  background: var(--color-about-bg);  /* #D92B1C: texto blanco con contraste AA */
-  color: #fff;
+  background: var(--color-brand-strong);  /* texto blanco con contraste AA */
+  color: var(--color-on-brand);
   font: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -196,7 +196,7 @@ a.contact__icon:hover,
     transform var(--dur-fast) var(--ease-standard);
 }
 
-.contact__submit:hover { background: #c22517; }
+.contact__submit:hover { background: var(--color-brand-hover); }
 .contact__submit:active { transform: scale(0.98); }
 
 .contact__submit:focus-visible {

@@ -42,7 +42,7 @@
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: var(--work-radius);
-  background: #141414;
+  background: var(--color-placeholder);
 }
 
 .work__media,

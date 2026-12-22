@@ -57,7 +57,7 @@
   height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  background: #262626;
+  background: var(--color-avatar-bg);
 }
 
 .comment__text {
@@ -78,7 +78,7 @@
 }
 
 .comment__mention {
-  color: #8fb8ff;                  /* como una mención en Instagram */
+  color: var(--color-mention);
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size var(--dur-slow) var(--ease-out);
