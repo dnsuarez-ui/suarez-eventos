@@ -134,9 +134,21 @@
     update();
   });
 
-  blocks.forEach(function (b) {
-    // Estado inicial: todo apagado (antes de que entre en pantalla).
-    b.words.forEach(function (w) { w.op = dim; w.el.style.opacity = dim; });
-    wordsIO.observe(b.el);
-  });
+  // Estado inicial "apagado": se aplica recién con el primer scroll (o al
+  // cargar ya scrolleado), siempre antes de que el texto llegue a la pantalla.
+  // Hasta entonces el texto queda legible, sin palabras a medio contraste.
+  var armed = false;
+  function arm() {
+    if (armed) return;
+    armed = true;
+    window.removeEventListener("scroll", arm);
+    blocks.forEach(function (b) {
+      if (b.active) return; // en pantalla: lo maneja update()
+      b.words.forEach(function (w) { w.op = dim; w.el.style.opacity = dim; });
+    });
+  }
+  if (window.scrollY > 0) arm();
+  else window.addEventListener("scroll", arm, { passive: true });
+
+  blocks.forEach(function (b) { wordsIO.observe(b.el); });
 })();
