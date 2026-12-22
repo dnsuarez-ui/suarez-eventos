@@ -442,6 +442,7 @@
         t = 0;
         nextPrepared = false;
         root.classList.add("is-settled");
+        preloadFrom(1);
         if (slides.length > 1) pauseBtn.hidden = false;
         clearTimeout(window.__heroFailsafe);
       }
@@ -535,7 +536,8 @@
 
     renderer = createGLRenderer() || createDOMRenderer();
     useBitmaps = renderer.gl;
-    preloadFrom(1);
+    // El resto de las fotos se pide al terminar la intro (ver step): bajarlas
+    // ahora competiría con la primera y retrasaría el primer pantallazo (LCP).
 
     setText(current);
     layoutText();
