@@ -48,6 +48,10 @@ button:focus-visible {
   border-radius: 2px;
 }
 
+/* Destinos de los links internos (js/anchors.js les pasa el foco para
+   teclado y lectores de pantalla): no son controles, no llevan anillo. */
+[tabindex="-1"]:focus { outline: none; }
+
 /* ==========================================================================
    Paneles: secciones que suben y se apilan sobre el hero (Sticky Element).
    Toda sección que va después del hero lleva .panel: fondo propio y una capa
