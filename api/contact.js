@@ -18,13 +18,15 @@ const MIN_FILL_MS = 3000;
 // Staging (www.menda.agency/projects/suarez-eventos/, por rewrite), producción y previews de Vercel
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?menda\.agency|(www\.)?suarezeventos\.com|[a-z0-9-]+\.vercel\.app)$/;
 
+// Mismos topes que los maxlength del formulario (index.html)
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const oneLine = (v) => v.replace(/\s+/g, " ");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") { res.setHeader("Allow", "POST"); return res.status(405).json({ ok: false }); }
+  // Los navegadores siempre mandan Origin en un POST: sin él (curl, scripts) no se acepta.
   const origin = req.headers.origin;
-  if (origin && !ALLOWED_ORIGIN.test(origin)) return res.status(403).json({ ok: false });
+  if (!origin || !ALLOWED_ORIGIN.test(origin)) return res.status(403).json({ ok: false });
 
   const b = req.body && typeof req.body === "object" ? req.body : {};
   if (str(b.sitio_web, 200) || !(Number(b.t) >= MIN_FILL_MS)) return res.status(200).json({ ok: true });

@@ -332,22 +332,23 @@
         </div>
 
         <!-- Envía por api/contact.js (función de Vercel + Resend). Ver js/contact.js. -->
-        <form class="contact__form" data-contact-form novalidate>
+        <!-- method/action: sin JS el navegador hace POST (nunca GET con los datos en la URL) -->
+        <form class="contact__form" method="post" action="api/contact" data-contact-form novalidate>
           <div class="field">
             <label class="field__label" for="cf-name">Nombre</label>
-            <input class="field__input" id="cf-name" name="nombre" type="text" autocomplete="name" required>
+            <input class="field__input" id="cf-name" name="nombre" type="text" autocomplete="name" maxlength="200" required>
           </div>
           <div class="field">
             <label class="field__label" for="cf-email">Email</label>
-            <input class="field__input" id="cf-email" name="email" type="email" autocomplete="email" required>
+            <input class="field__input" id="cf-email" name="email" type="email" autocomplete="email" maxlength="320" required>
           </div>
           <div class="field">
             <label class="field__label" for="cf-phone">Teléfono</label>
-            <input class="field__input" id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
+            <input class="field__input" id="cf-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="50">
           </div>
           <div class="field">
             <label class="field__label" for="cf-message">Mensaje</label>
-            <textarea class="field__input field__input--area" id="cf-message" name="mensaje" rows="5" required></textarea>
+            <textarea class="field__input field__input--area" id="cf-message" name="mensaje" rows="5" maxlength="5000" required></textarea>
           </div>
           <!-- Trampa para bots: oculto para personas y lectores de pantalla -->
           <div class="visually-hidden" aria-hidden="true">
