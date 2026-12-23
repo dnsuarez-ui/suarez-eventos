@@ -23,28 +23,36 @@
 - [x] **Favicon**: `assets/favicon/` (ico, PNG 192 y apple-touch-icon).
 - [x] **Imagen para compartir**: `assets/og.png` (1200×630). Se ve al compartir
       recién cuando el sitio esté publicado en suarezeventos.com.
-- [ ] **Dominio con o sin www**: hoy canonical, Open Graph, datos de
-      LocalBusiness, `robots.txt` y `sitemap.xml` apuntan a
-      `https://suarezeventos.com/`. Si va con www, cambiarlo en esos lugares.
-      Hoy el sitio viejo responde en las dos sin redirigir; en Vercel cargar
-      ambos dominios y que uno redirija al otro.
-- [ ] **Pasaje a producción** (hoy en suarezeventos.com está el sitio viejo,
-      en otro hosting con Apache). Respetar este orden: publicar con el
-      `noindex` puesto saca al negocio de Google.
-      1. El cliente aprueba el sitio nuevo.
-      2. En `index.html` borrar `<meta name="robots" content="noindex">`
-         (línea marcada NOINDEX) y actualizar `<lastmod>` del sitemap.
-      3. Conectar el dominio en Vercel (apuntar el DNS) y confirmar que la
-         raíz no tenga el `X-Robots-Tag: noindex` de staging.
-      4. Probar que `https://suarezeventos.com/index.html` redirija a `/`
-         (redirección ya armada en `vercel.json`).
-      5. Enviar el sitemap en Google Search Console.
+- [x] **Dominio**: `suarezeventos.com` principal; `www` redirige a la principal.
+- [ ] **Pasaje a producción** (en curso). El código ya está listo: sin
+      `noindex` en el HTML; `suarez-eventos.vercel.app` (y el staging de
+      menda) siguen con `X-Robots-Tag: noindex`; sitemap 2026-12-23.
+      Dominio (revisado 2026-12-23): registrado en DonWeb, DNS en Hostmar
+      (`ns3/ns4.hostmar.com`), con mail propio (MX `mail` y `mx1`). Por eso
+      **no** se cambian los nameservers: solo se editan registros en Hostmar.
+      1. Vercel → proyecto suarez-eventos → Settings → Domains: agregar
+         `suarezeventos.com` (principal) y `www.suarezeventos.com`
+         (redirige a la principal).
+      2. En Hostmar, zona DNS de suarezeventos.com:
+         - registro A de `suarezeventos.com` (@): cambiar `200.58.111.93`
+           por la IP que indique Vercel;
+         - borrar el AAAA de `suarezeventos.com` (`2800:6c0:2::c:268`), si
+           no, quien navegue por IPv6 sigue viendo el sitio viejo;
+         - `www`: CNAME al valor que indique Vercel;
+         - no tocar `mail`, `mx1`, `ftp`, MX ni el TXT de SPF.
+      3. Esperar a que Vercel marque los dominios como "Valid
+         Configuration" (genera el certificado HTTPS solo).
+      4. Verificar en vivo: sitio nuevo con y sin www, sin `noindex`,
+         `/index.html` → `/`, formulario.
+      5. Google Search Console: agregar la propiedad y enviar el sitemap.
+      6. No dar de baja el hosting de Hostmar hasta confirmar con el cliente
+         que no usa mails @suarezeventos.com (y el DNS sigue estando ahí).
       Sitio viejo (revisado 2026-12-22): una sola página, sin robots.txt ni
       sitemap. Su única URL de página es `/index.html` (redirigida). Sus
       anclas `#trabajos` y `#contacto` existen igual en el nuevo. Las fotos
-      viejas (`/images/*.jpg`) quedan en 404, que es lo correcto. Tenía Google
-      Analytics viejo (UA-150330400-1, ya discontinuado). Decisión: el sitio
-      nuevo no lleva analytics propio; alcanza con los datos de Vercel.
+      viejas (`/images/*.jpg`) quedan en 404, que es lo correcto.
+      Analytics: el sitio nuevo no lleva analytics propio (decisión);
+      alcanza con los datos de Vercel.
 - [x] **Contenido aprobado por el cliente (2026-12-23)**: imágenes, videos y
       textos quedan como están, sin más cambios. Las fotos actuales del hero
       pasan a ser las definitivas. Queda aceptado que en mobile "Lanzamientos"
