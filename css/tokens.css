@@ -28,7 +28,6 @@
   --text-body: clamp(16px, 1.15vw, 17px);   /* bloque #EventMakers */
   --text-body-line: 1.35;
   --text-nav: 20px;
-  --text-menu: 40px;                         /* links del menú mobile abierto */
   --text-statement: clamp(28px, 3.5vw, 56px); /* frase de Nosotros */
   --text-statement-line: 1.18;
   --text-service: clamp(26px, 2.5vw, 36px);   /* títulos de servicios */

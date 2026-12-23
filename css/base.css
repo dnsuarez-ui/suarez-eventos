@@ -257,7 +257,6 @@ button:focus-visible {
    del formulario (rojo #D92B1C, texto blanco con contraste AA). */
 .site-header__cta {
   position: relative;
-  z-index: 2;                       /* por encima del menú mobile abierto */
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -296,89 +295,15 @@ button:focus-visible {
 /* Desktop: nav y botón juntos a la derecha */
 .site-nav { margin-left: auto; }
 
-/* Botón de menú: solo en mobile y con JS */
-.site-header__toggle {
-  display: none;
-  position: relative;
-  z-index: 2;
-  min-width: var(--tap-size);
-  min-height: var(--tap-size);
-  margin-right: -10px;
-  padding: 0 10px;
-  background: none;
-  border: 0;
-  color: var(--color-ink);
-  font-family: var(--font-serif);
-  font-size: var(--text-nav);
-  cursor: pointer;
-}
-
+/* Mobile: sin menú (dos links en una landing no lo justifican).
+   Solo logo y el botón Contacto, que es el que convierte. */
 @media (max-width: 767.98px) {
-  .js .site-header__toggle { display: block; order: 2; }
+  .site-nav { display: none; }
 
-  /* Mobile: Contacto queda a la vista, al lado de "Menú" */
   .site-header__cta {
-    order: 1;
     min-height: 36px;
     margin-left: auto;
-    margin-right: 12px;
     padding: 0 18px;
     font-size: 14px;
   }
-
-  .js .site-nav {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    display: flex;
-    align-items: flex-end;
-    padding: var(--space-edge) var(--space-edge) calc(var(--space-bottom) + 24px);
-    background: var(--color-bg);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base);
-  }
-
-  .js.menu-open .site-nav {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity var(--dur-base) var(--ease-standard), visibility 0s;
-  }
-
-  .js.menu-open body { overflow: hidden; }
-
-  /* backdrop-filter convierte al header en el contenedor de los fixed: el menú
-     quedaría recortado al alto del header. Con el menú abierto (fondo negro
-     propio) el vidrio no hace falta. */
-  .js.menu-open .site-header {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .js .site-nav__list {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .js .site-nav a {
-    font-size: var(--text-menu);
-    font-style: italic;
-  }
-
-  /* Los links del menú entran escalonados al abrirlo */
-  .js.is-settled .site-nav li {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity var(--dur-fast), transform var(--dur-fast);
-  }
-
-  .js.is-settled.menu-open .site-nav li {
-    opacity: 1;
-    transform: none;
-    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slower) var(--ease-out);
-    transition-delay: calc(.06s + var(--n) * .06s);
-  }
-
-  /* Sin JS el nav queda visible y se acomoda */
-  .site-nav__list { flex-wrap: wrap; gap: 4px 16px; justify-content: flex-end; }
 }

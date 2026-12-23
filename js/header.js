@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Header: siempre por encima de todo. Al final, el menú mobile.
+   Header: siempre por encima de todo.
 
    Siempre visible (el botón Contacto tiene que estar a mano).
 
@@ -48,48 +48,4 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   update();
-})();
-
-/* ==========================================================================
-   Menú mobile
-   ========================================================================== */
-(function () {
-  "use strict";
-
-  var toggle = document.querySelector("[data-menu-toggle]");
-  var nav = document.querySelector("[data-menu]");
-  if (!toggle || !nav) return;
-
-  var label = toggle.querySelector(".site-header__toggle-text");
-  var mq = window.matchMedia("(max-width: 767.98px)");
-  var inertTargets = Array.prototype.slice.call(document.querySelectorAll(".skip-link, body > main, body > footer"));
-
-  function setOpen(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    if (label) label.textContent = open ? "Cerrar" : "Menú";
-    document.documentElement.classList.toggle("menu-open", open);
-    // Con el menú abierto (pantalla completa) el foco no se va al contenido
-    // de atrás: solo quedan activos el header y el menú.
-    inertTargets.forEach(function (el) { el.inert = open; });
-  }
-
-  toggle.addEventListener("click", function () {
-    setOpen(toggle.getAttribute("aria-expanded") !== "true");
-  });
-
-  // Cualquier link del header (nav o botón Contacto) cierra el menú
-  (nav.closest("header") || nav).addEventListener("click", function (e) {
-    if (e.target.closest("a")) setOpen(false);
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-
-  var onChange = function () { if (!mq.matches) setOpen(false); };
-  if (mq.addEventListener) mq.addEventListener("change", onChange); else mq.addListener(onChange);
 })();

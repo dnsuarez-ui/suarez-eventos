@@ -92,18 +92,15 @@
       <img src="assets/suarez-eventos-logo.svg" alt="Suarez Eventos" width="140" height="50">
     </a>
 
-    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menú" data-menu-toggle>
-      <span class="site-header__toggle-text">Menú</span>
-    </button>
-
-    <nav class="site-nav" id="site-menu" aria-label="Principal" data-menu>
+    <!-- En mobile no hay menú: es una landing, se recorre scrolleando -->
+    <nav class="site-nav" aria-label="Principal">
       <ul class="site-nav__list">
         <li style="--n:0"><a href="#servicios">Servicios</a></li>
         <li style="--n:1"><a href="#trabajos">Trabajos</a></li>
       </ul>
     </nav>
 
-    <!-- Llamado principal: siempre visible, también en mobile (fuera del menú) -->
+    <!-- Llamado principal: siempre visible, también en mobile -->
     <a class="site-header__cta" href="#contacto">Contacto</a>
   </header>
 
