@@ -71,7 +71,7 @@
   --comment-width: min(560px, 86vw);  /* ancho máximo de un testimonio */
   --logo-height: clamp(28px, 2.6vw, 40px);
   --marquee-speed: 48;         /* px por segundo del loop continuo */
-  --marquee-tilt: 2.5deg;      /* inclinación al irse la sección (0 hasta que pasa el centro de la pantalla) */
+  --marquee-tilt: 9deg;        /* inclinación al irse la sección (0 hasta que pasa el centro de la pantalla) */
 
   /* Intro */
   --intro-logo-width: clamp(220px, 24vw, 340px);   /* logo centrado mientras carga */
