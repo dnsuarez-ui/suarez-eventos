@@ -45,9 +45,8 @@
       viejas (`/images/*.jpg`) quedan en 404, que es lo correcto. Tenía Google
       Analytics viejo (UA-150330400-1, ya discontinuado). Decisión: el sitio
       nuevo no lleva analytics propio; alcanza con los datos de Vercel.
-- [ ] **Fotos finales del hero** (las actuales son provisorias): cuando el
-      cliente las pase, generar las versiones con `bash tools/fotos-hero.sh` y
-      revisar el recorte mobile (`-m`) de cada una: detrás de la palabra y la
-      frase tiene que quedar una zona oscura. Hoy "Lanzamientos" en mobile no
-      se lee (palabra ~1,1:1, frase ~2,7:1; mínimo 3:1 y 4,5:1) y
-      "Experiencias" está justa.
+- [x] **Contenido aprobado por el cliente (2026-12-23)**: imágenes, videos y
+      textos quedan como están, sin más cambios. Las fotos actuales del hero
+      pasan a ser las definitivas. Queda aceptado que en mobile "Lanzamientos"
+      tiene poco contraste (palabra ~1,1:1, frase ~2,7:1) y "Experiencias"
+      está justa.
