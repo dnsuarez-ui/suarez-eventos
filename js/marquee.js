@@ -62,7 +62,9 @@
   }
 
   function measure() {
-    speed = parseFloat(rootStyle.getPropertyValue("--marquee-speed")) || 40;
+    // px/s pensados para 1440: en pantallas grandes todo crece con --s, la velocidad también
+    speed = (parseFloat(rootStyle.getPropertyValue("--marquee-speed")) || 40) *
+            (parseFloat(rootStyle.getPropertyValue("--s")) || 1);
     tiltMax = parseFloat(rootStyle.getPropertyValue("--marquee-tilt")) || 0;
     rows.forEach(fill);
     tilt();

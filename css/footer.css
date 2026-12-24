@@ -8,7 +8,7 @@
   z-index: 20;                      /* por encima del hero fijo, como las secciones */
   display: flex;
   justify-content: center;
-  padding: 40px var(--space-edge);
+  padding: calc(40 * var(--s)) var(--space-edge);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background: var(--color-bg);
 }
@@ -23,7 +23,7 @@
 .site-footer__credit img {
   display: block;
   width: auto;
-  height: 32px;                     /* ≈258px de ancho */
+  height: calc(32 * var(--s));          /* ≈258px de ancho en 1440 */
   max-width: 100%;
 }
 

@@ -4,7 +4,19 @@
    Los tiempos del slideshow y de la intro están en js/config.js.
    ========================================================================== */
 
+/* --s: unidad de escala para pantallas grandes (ver más abajo).
+   Registradas como <length> para que JS lea px resueltos (anchors.js, marquee.js). */
+@property --s { syntax: "<length>"; inherits: true; initial-value: 1px; }
+@property --header-row { syntax: "<length>"; inherits: true; initial-value: 48px; }
+@property --header-pad-floating { syntax: "<length>"; inherits: true; initial-value: 12px; }
+
 :root {
+  /* Escala para pantallas grandes: 1px hasta 1440px de ancho; por encima crece
+     con la pantalla (2560px → 1,78px) hasta un tope de 2px (2880px en adelante).
+     Todo tamaño de desktop se escribe como calc(N * var(--s)): en 1440 vale N px
+     y en un monitor 4K se ve igual de proporcionado. En mobile vale siempre 1px. */
+  --s: clamp(1px, 100vw / 1440, 2px);
+
   /* Colores */
   --color-brand: #EE3424;        /* rojo de marca */
   --color-ink: #F4EFE9;          /* texto claro */
@@ -23,62 +35,62 @@
   --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Tamaños de texto */
-  --text-word: clamp(64px, 10vw, 144px);    /* palabra grande del hero */
+  --text-word: clamp(64px, 10vw, calc(144 * var(--s)));    /* palabra grande del hero */
   --text-word-line: 1;
-  --text-body: clamp(16px, 1.15vw, 17px);   /* bloque #EventMakers */
+  --text-body: clamp(16px, 1.15vw, calc(17 * var(--s)));   /* bloque #EventMakers */
   --text-body-line: 1.35;
-  --text-nav: 20px;
-  --text-statement: clamp(28px, 3.5vw, 56px); /* frase de Nosotros */
+  --text-nav: calc(20 * var(--s));
+  --text-statement: clamp(28px, 3.5vw, calc(56 * var(--s))); /* frase de Nosotros */
   --text-statement-line: 1.18;
-  --text-service: clamp(26px, 2.5vw, 36px);   /* títulos de servicios */
-  --text-small: 15px;                        /* descripciones de servicios */
+  --text-service: clamp(26px, 2.5vw, calc(36 * var(--s)));   /* títulos de servicios */
+  --text-small: calc(15 * var(--s));                        /* descripciones de servicios */
   --text-small-line: 1.4;
-  --text-title: clamp(36px, 4.4vw, 72px);     /* títulos de sección (sans) */
+  --text-title: clamp(36px, 4.4vw, calc(72 * var(--s)));     /* títulos de sección (sans) */
   --text-title-line: 1.05;
-  --text-lead: clamp(17px, 1.4vw, 21px);      /* bajadas */
+  --text-lead: clamp(17px, 1.4vw, calc(21 * var(--s)));      /* bajadas */
   --text-lead-line: 1.4;
 
   /* Espaciados */
-  --space-edge: 48px;          /* margen lateral */
-  --space-top: 32px;           /* margen superior del header */
-  --header-row: 48px;          /* alto de la fila del header (logo y nav centrados en ella) */
-  --header-pad-floating: 12px; /* aire arriba y abajo del header cuando reaparece al subir */
+  --space-edge: calc(48 * var(--s));         /* margen lateral */
+  --space-top: calc(32 * var(--s));          /* margen superior del header */
+  --header-row: calc(48 * var(--s));         /* alto de la fila del header (logo y nav centrados en ella) */
+  --header-pad-floating: calc(12 * var(--s)); /* aire arriba y abajo del header cuando reaparece al subir */
   --header-glass: rgba(0, 0, 0, .4);         /* tinte del header vidrio (sobre foto o rojo) */
-  --header-blur: 18px;
+  --header-blur: calc(18 * var(--s));
   --header-glass-brand: rgba(0, 0, 0, .12);  /* sobre el rojo: apenas tintado, con logo blanco */
-  --space-bottom: 80px;        /* distancia de la palabra al borde inferior */
-  --space-gap: 32px;           /* separación palabra / bloque de texto */
-  --text-block-width: 300px;   /* ancho del bloque de texto */
-  --logo-width: 120px;
-  --tap-size: 44px;            /* tamaño mínimo de botones táctiles */
-  --section-pad-y: clamp(96px, 11vw, 176px);  /* aire arriba y abajo de cada sección */
-  --icon-size: 36px;
-  --card-radius: 16px;
-  --card-pad: clamp(24px, 2.2vw, 32px);
-  --card-gap: clamp(12px, 1.4vw, 20px);
-  --panel-radius: 16px;        /* esquinas superiores de cada sección que sube sobre el hero */
+  --space-bottom: calc(80 * var(--s));       /* distancia de la palabra al borde inferior */
+  --space-gap: calc(32 * var(--s));          /* separación palabra / bloque de texto */
+  --text-block-width: calc(300 * var(--s));  /* ancho del bloque de texto */
+  --logo-width: calc(120 * var(--s));
+  --tap-size: calc(44 * var(--s));           /* tamaño mínimo de botones táctiles */
+  --section-pad-y: clamp(96px, 11vw, calc(176 * var(--s)));  /* aire arriba y abajo de cada sección */
+  --icon-size: calc(36 * var(--s));
+  --card-radius: calc(16 * var(--s));
+  --card-pad: clamp(24px, 2.2vw, calc(32 * var(--s)));
+  --card-gap: clamp(12px, 1.4vw, calc(20 * var(--s)));
+  --panel-radius: calc(16 * var(--s));       /* esquinas superiores de cada sección que sube sobre el hero */
 
   /* Trabajos: galería 9:16 que se desplaza en horizontal con el scroll */
   --work-visible: 4.4;         /* cuántas piezas entran a lo ancho (la fracción es el "pedazo" de la siguiente) */
-  --work-gap: 24px;
-  --work-radius: 12px;
+  --work-gap: calc(24 * var(--s));
+  --work-radius: calc(12 * var(--s));
   --work-drift-dur: 9s;        /* Ken Burns de las fotos: duración de la ida (y de la vuelta) */
   --work-drift-scale: 1.18;    /* acercamiento máximo de las fotos */
   --color-muted: rgba(244, 239, 233, .68);    /* texto secundario sobre negro (≈ 10:1) */
 
   /* Clientes: dos filas en loop continuo; el scroll solo las inclina al salir */
-  --marquee-gap: clamp(16px, 2vw, 32px);
-  --comment-width: min(560px, 86vw);  /* ancho máximo de un testimonio */
-  --logo-height: clamp(28px, 2.6vw, 40px);
-  --marquee-speed: 48;         /* px por segundo del loop continuo */
+  --marquee-gap: clamp(16px, 2vw, calc(32 * var(--s)));
+  --comment-width: min(calc(560 * var(--s)), 86vw);  /* ancho máximo de un testimonio */
+  --logo-height: clamp(28px, 2.6vw, calc(40 * var(--s)));
+  --marquee-speed: 48;         /* px por segundo del loop continuo (JS lo multiplica por --s) */
   --marquee-tilt: 9deg;        /* inclinación al irse la sección (0 hasta que pasa el centro de la pantalla) */
 
   /* Intro */
-  --intro-logo-width: clamp(220px, 24vw, 340px);   /* logo centrado mientras carga */
+  --intro-logo-width: clamp(220px, 24vw, calc(340 * var(--s)));   /* logo centrado mientras carga */
 
   /* Glow de las letras al encenderse (sutil, nunca neón).
      La duración está en js/config.js → text.letter */
-  --glow-blur: 20px;
+  --glow-blur: calc(20 * var(--s));
   --glow-color: rgba(238, 52, 36, .6);
 
   /* Revelado al hacer scroll: opacidad de las palabras todavía "apagadas" */
@@ -102,8 +114,8 @@
   --ease-in-out: cubic-bezier(.76, 0, .24, 1);  /* recorridos */
 
   /* Foco visible */
-  --focus-ring: 2px solid var(--color-ink);
-  --focus-offset: 4px;
+  --focus-ring: calc(2 * var(--s)) solid var(--color-ink);
+  --focus-offset: calc(4 * var(--s));
 }
 
 @media (min-width: 768px) and (max-width: 1199.98px) {

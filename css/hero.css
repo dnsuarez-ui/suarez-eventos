@@ -198,8 +198,8 @@ html:not(.js) .hero__word-glow { display: none; }
 
 .hero__pause {
   position: absolute;
-  right: calc(var(--space-edge) - 10px);
-  bottom: 18px;
+  right: calc(var(--space-edge) - calc(10 * var(--s)));
+  bottom: calc(18 * var(--s));
   z-index: 6;
   display: grid;
   place-items: center;
@@ -222,8 +222,8 @@ html:not(.js) .hero__word-glow { display: none; }
 .hero__pause:focus-visible { border-radius: 50%; }
 
 .hero__pause-icon {
-  width: 20px;
-  height: 20px;
+  width: calc(20 * var(--s));
+  height: calc(20 * var(--s));
   fill: currentColor;
 }
 

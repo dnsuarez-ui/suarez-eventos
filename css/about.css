@@ -35,7 +35,7 @@
 /* ---------- Servicios ---------- */
 
 .about__services {
-  margin-top: clamp(64px, 8vw, 120px);
+  margin-top: clamp(64px, 8vw, calc(120 * var(--s)));
 }
 
 .services {
@@ -67,11 +67,11 @@
   display: block;
   width: var(--icon-size);
   height: var(--icon-size);
-  margin-bottom: 20px;
+  margin-bottom: calc(20 * var(--s));
 }
 
 .service__title {
-  margin: 0 0 12px;
+  margin: 0 0 calc(12 * var(--s));
   font-family: var(--font-sans);
   font-size: var(--text-service);
   font-weight: 600;
@@ -80,7 +80,7 @@
 }
 
 .service__text {
-  max-width: 260px;
+  max-width: 17.5em;               /* ≈ 260px en 1440: crece con la letra, no con la card */
   font-size: var(--text-small);
   line-height: var(--text-small-line);
 }
@@ -100,7 +100,7 @@
   /* La card aparece primero y después se prende su contenido */
   .js [data-reveal] .service {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(calc(24 * var(--s)));
   }
 
   .js [data-reveal].is-in .service {

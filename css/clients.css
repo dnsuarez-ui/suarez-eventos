@@ -19,8 +19,8 @@
 .clients__rows {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 3.5vw, 48px);
-  margin-top: clamp(56px, 7vw, 104px);
+  gap: clamp(28px, 3.5vw, calc(48 * var(--s)));
+  margin-top: clamp(56px, 7vw, calc(104 * var(--s)));
   /* Más ancho que la pantalla: al inclinarse no se ven las puntas */
   width: 120vw;
   margin-left: -10vw;
@@ -40,12 +40,12 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: start;
-  gap: 14px;
+  gap: calc(14 * var(--s));
   /* Ancho según el texto, hasta un máximo: los cortos quedan compactos y los
      largos entran en dos líneas */
   width: max-content;
   max-width: var(--comment-width);
-  padding: 20px 22px;
+  padding: calc(20 * var(--s)) calc(22 * var(--s));
   border-radius: var(--card-radius);
   background: rgba(255, 255, 255, .045);
   border: 1px solid rgba(255, 255, 255, .08);
@@ -53,8 +53,8 @@
 
 .comment__avatar {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: calc(44 * var(--s));
+  height: calc(44 * var(--s));
   border-radius: 50%;
   object-fit: cover;
   background: var(--color-avatar-bg);
@@ -73,7 +73,7 @@
 }
 
 .comment__user {
-  margin-right: 6px;
+  margin-right: calc(6 * var(--s));
   font-weight: 600;
 }
 
@@ -92,8 +92,8 @@
 .logo {
   display: flex;
   align-items: center;
-  height: calc(var(--logo-height) + 32px);
-  padding: 0 clamp(20px, 2.5vw, 40px);
+  height: calc(var(--logo-height) + calc(32 * var(--s)));
+  padding: 0 clamp(20px, 2.5vw, calc(40 * var(--s)));
 }
 
 /* Logos en blanco (vienen así en el SVG). Mismo peso visual, no mismo alto:

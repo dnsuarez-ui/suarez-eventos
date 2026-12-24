@@ -15,8 +15,8 @@
   /* El título usa .section-head (base.css) */
   display: flex;
   flex-direction: column;
-  gap: clamp(32px, 4.5vh, 64px);
-  padding: clamp(88px, 13vh, 136px) 0 clamp(32px, 6vh, 64px);
+  gap: clamp(calc(32 * var(--s)), 4.5vh, calc(64 * var(--s)));
+  padding: clamp(calc(88 * var(--s)), 13vh, calc(136 * var(--s))) 0 clamp(calc(32 * var(--s)), 6vh, calc(64 * var(--s)));
 }
 
 /* ---------- Tira de piezas ---------- */

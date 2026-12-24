@@ -16,7 +16,7 @@
   z-index: 20;                      /* por encima del hero fijo, como Clientes */
   padding: 0 var(--space-edge) var(--section-pad-y);
   /* Al llegar desde el botón Contacto la tarjeta queda bajo el header fijo, con aire */
-  scroll-margin-top: calc(var(--header-row) + var(--header-pad-floating) * 2 + 24px);
+  scroll-margin-top: calc(var(--header-row) + var(--header-pad-floating) * 2 + calc(24 * var(--s)));
   background: var(--color-bg);
   color: var(--color-ink);
 }
@@ -24,7 +24,7 @@
 .contact__card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  max-width: 1280px;
+  max-width: calc(1280 * var(--s));
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid var(--contact-line);
@@ -41,8 +41,8 @@
 .contact__info {
   display: flex;
   flex-direction: column;
-  gap: clamp(32px, 4vw, 48px);
-  padding: clamp(32px, 5vw, 72px);
+  gap: clamp(32px, 4vw, calc(48 * var(--s)));
+  padding: clamp(32px, 5vw, calc(72 * var(--s)));
 }
 
 /* El encabezado compartido, alineado a la izquierda dentro de la tarjeta */
@@ -62,10 +62,10 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: calc(48 * var(--s));
+  height: calc(48 * var(--s));
   border: 1px solid var(--contact-line);
-  border-radius: 12px;
+  border-radius: calc(12 * var(--s));
   background: rgba(255, 255, 255, 0.04);
   color: var(--color-ink);
   text-decoration: none;
@@ -74,7 +74,7 @@
     border-color var(--dur-fast) var(--ease-standard);
 }
 
-.contact__icon svg { display: block; }
+.contact__icon svg { display: block; width: calc(20 * var(--s)); height: calc(20 * var(--s)); }
 
 a.contact__icon:hover,
 .contact__whatsapp:hover .contact__icon {
@@ -93,10 +93,10 @@ a.contact__icon:hover,
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
-  column-gap: 16px;
+  column-gap: calc(16 * var(--s));
   align-items: center;
   align-self: flex-start;
-  border-radius: 12px;
+  border-radius: calc(12 * var(--s));
   color: var(--color-ink);
   text-decoration: none;
 }
@@ -119,7 +119,7 @@ a.contact__icon:hover,
 
 .contact__social {
   display: flex;
-  gap: 12px;
+  gap: calc(12 * var(--s));
   margin: auto 0 0;                 /* abajo de todo en la columna */
   padding: 0;
   list-style: none;
@@ -130,8 +130,8 @@ a.contact__icon:hover,
 .contact__form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: clamp(32px, 5vw, 72px);
+  gap: calc(20 * var(--s));
+  padding: clamp(32px, 5vw, calc(72 * var(--s)));
   border-left: 1px solid var(--contact-line);
   background: var(--contact-bg-form);
 }
@@ -139,7 +139,7 @@ a.contact__icon:hover,
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(8 * var(--s));
 }
 
 .field__label {
@@ -150,14 +150,14 @@ a.contact__icon:hover,
 
 .field__input {
   width: 100%;
-  min-height: 48px;
-  padding: 12px 16px;
+  min-height: calc(48 * var(--s));
+  padding: calc(12 * var(--s)) calc(16 * var(--s));
   border: 1px solid var(--field-line);
-  border-radius: 10px;
+  border-radius: calc(10 * var(--s));
   background: var(--field-bg);
   color: var(--color-ink);
   font: inherit;
-  font-size: 16px;                  /* 16px: iOS no hace zoom al enfocar */
+  font-size: calc(16 * var(--s));          /* 16px mínimo: iOS no hace zoom al enfocar */
   line-height: 1.4;
   transition:
     border-color var(--dur-fast) var(--ease-standard),
@@ -165,7 +165,7 @@ a.contact__icon:hover,
 }
 
 .field__input--area {
-  min-height: 140px;
+  min-height: calc(140 * var(--s));
   resize: vertical;
 }
 
@@ -180,15 +180,15 @@ a.contact__icon:hover,
 
 .contact__submit {
   align-self: flex-start;
-  min-height: 48px;
-  margin-top: 8px;
-  padding: 12px 32px;
+  min-height: calc(48 * var(--s));
+  margin-top: calc(8 * var(--s));
+  padding: calc(12 * var(--s)) calc(32 * var(--s));
   border: 0;
   border-radius: 999px;
   background: var(--color-brand-strong);  /* texto blanco con contraste AA */
   color: var(--color-on-brand);
   font: inherit;
-  font-size: 16px;
+  font-size: calc(16 * var(--s));
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -223,7 +223,7 @@ a.contact__icon:hover,
   color: var(--color-ink);
 }
 
-.contact__status:empty { margin-top: -20px; }
+.contact__status:empty { margin-top: calc(-20 * var(--s)); }
 
 /* ---------- Mobile: una sola columna ---------- */
 
@@ -243,7 +243,7 @@ a.contact__icon:hover,
 @media (prefers-reduced-motion: no-preference) {
   .js .contact__card[data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(calc(24 * var(--s)));
   }
 
   .js .contact__card.is-in {

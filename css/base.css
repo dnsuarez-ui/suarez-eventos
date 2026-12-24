@@ -61,18 +61,18 @@ button:focus-visible {
 /* Saltar al contenido: fuera de pantalla hasta que recibe el foco */
 .skip-link {
   position: fixed;
-  top: 12px;
-  left: 12px;
+  top: calc(12 * var(--s));
+  left: calc(12 * var(--s));
   z-index: 60;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-size);
-  padding: 0 20px;
+  padding: 0 calc(20 * var(--s));
   border-radius: 999px;
   background: var(--color-ink);
   color: var(--color-bg);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: calc(15 * var(--s));
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
@@ -114,7 +114,7 @@ button:focus-visible {
 }
 
 .section-lead {
-  margin: 20px auto 0;
+  margin: calc(20 * var(--s)) auto 0;
   font-size: var(--text-lead);
   line-height: var(--text-lead-line);
   color: var(--color-muted);
@@ -130,7 +130,7 @@ button:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .js .section-head[data-reveal] > * {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(calc(24 * var(--s)));
   }
 
   .js .section-head.is-in > * {
@@ -219,13 +219,13 @@ button:focus-visible {
 
 .site-nav__list {
   display: flex;
-  gap: 28px;
+  gap: calc(28 * var(--s));
   list-style: none;
 }
 
 .site-nav a {
   display: inline-block;
-  padding: 6px 0;
+  padding: calc(6 * var(--s)) 0;
   font-family: var(--font-serif);
   font-size: var(--text-nav);
   line-height: 1.2;
@@ -259,14 +259,14 @@ button:focus-visible {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  margin-left: 32px;
-  padding: 0 22px;
+  min-height: calc(40 * var(--s));
+  margin-left: calc(32 * var(--s));
+  padding: 0 calc(22 * var(--s));
   border-radius: 999px;
   background: var(--color-brand-strong);
   color: var(--color-on-brand);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: calc(15 * var(--s));
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -282,7 +282,7 @@ button:focus-visible {
 
 .site-header__cta:focus-visible {
   outline: var(--focus-ring);
-  outline-offset: 3px;
+  outline-offset: calc(3 * var(--s));
 }
 
 /* Sobre la sección roja el botón rojo se perdería: se invierte */
