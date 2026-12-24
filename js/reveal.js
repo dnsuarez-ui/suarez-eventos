@@ -11,14 +11,14 @@
    [data-reveal]        Agrega .is-in una sola vez cuando el bloque entra en
                         pantalla. La animación la define el CSS de la sección.
 
-   Con prefers-reduced-motion no hace nada: todo queda visible.
+   Con prefers-reduced-motion corre igual: el CSS deja solo los fundidos de
+   opacidad, sin desplazamientos (y el encendido de palabras es solo opacidad).
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) return;
 
   /* ---------- Bloques que entran una vez ---------- */
 

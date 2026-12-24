@@ -6,7 +6,8 @@
      que dure exactamente lo necesario hasta mostrar la última pieza.
    - Al principio hay una pausa corta (HOLD) para leer el título.
    - Solo trabaja mientras la sección está en pantalla.
-   - Videos: se reproducen solo mientras se ven (y nunca con reduced motion).
+   - Videos: se reproducen solo mientras se ven (también con reduced motion:
+     son el contenido y se mueven dentro de su marco, no desplazan la pantalla).
    ========================================================================== */
 
 (function () {
@@ -119,7 +120,7 @@
   }).observe(section);
 
   // Videos: play / pause según visibilidad real (incluye el desplazamiento horizontal).
-  if (!videos.length || reduceMotion) return;
+  if (!videos.length) return;
   var vio = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var v = e.target;

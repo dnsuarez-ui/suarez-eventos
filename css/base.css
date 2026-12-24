@@ -126,22 +126,25 @@ button:focus-visible {
   .section-lead { white-space: nowrap; }
 }
 
-/* Entrada: título y bajada suben y aparecen, escalonados (reveal.js) */
-@media (prefers-reduced-motion: no-preference) {
-  .js .section-head[data-reveal] > * {
-    opacity: 0;
-    transform: translateY(calc(24 * var(--s)));
-  }
+/* Entrada: título y bajada suben y aparecen, escalonados (reveal.js).
+   Con reduced motion solo el fundido, sin desplazamiento. */
+.js .section-head[data-reveal] > * {
+  opacity: 0;
+  transform: translateY(calc(24 * var(--s)));
+}
 
-  .js .section-head.is-in > * {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity var(--dur-slower) var(--ease-out),
-      transform var(--dur-slower) var(--ease-out);
-  }
+.js .section-head.is-in > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slower) var(--ease-out),
+    transform var(--dur-slower) var(--ease-out);
+}
 
-  .js .section-head.is-in > .section-lead { transition-delay: 120ms; }
+.js .section-head.is-in > .section-lead { transition-delay: 120ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .section-head[data-reveal] > * { transform: none; }
 }
 
 /* ==========================================================================

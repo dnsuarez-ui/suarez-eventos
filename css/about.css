@@ -94,48 +94,56 @@
   .service__text { max-width: none; }
 }
 
-/* ---------- Entrada de los servicios (solo con JS y con movimiento) ---------- */
+/* ---------- Entrada de los servicios (solo con JS) ---------- */
+/* La card aparece primero y después se prende su contenido.
+   Con reduced motion: solo fundidos, sin desplazamiento ni chispazo de íconos. */
 
+.js [data-reveal] .service {
+  opacity: 0;
+  transform: translateY(calc(24 * var(--s)));
+}
+
+.js [data-reveal].is-in .service {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slower) var(--ease-out),
+    transform var(--dur-slower) var(--ease-out);
+  transition-delay: calc(var(--i) * 120ms);
+}
+
+.js [data-reveal] .service__title,
+.js [data-reveal] .service__text {
+  opacity: 0;
+  transform: translateY(calc(16 * var(--s)));
+}
+
+.js [data-reveal].is-in .service__title,
+.js [data-reveal].is-in .service__text {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slower) var(--ease-out),
+    transform var(--dur-slower) var(--ease-out);
+  transition-delay: calc(var(--i) * 120ms + 300ms);
+}
+
+.js [data-reveal].is-in .service__text { transition-delay: calc(var(--i) * 120ms + 400ms); }
+
+/* Chispazo de los íconos: solo con movimiento (es un destello) */
 @media (prefers-reduced-motion: no-preference) {
-  /* La card aparece primero y después se prende su contenido */
-  .js [data-reveal] .service {
-    opacity: 0;
-    transform: translateY(calc(24 * var(--s)));
-  }
-
-  .js [data-reveal].is-in .service {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity var(--dur-slower) var(--ease-out),
-      transform var(--dur-slower) var(--ease-out);
-    transition-delay: calc(var(--i) * 120ms);
-  }
-
   .js [data-reveal] .service__icon { opacity: 0.2; }
-
-  .js [data-reveal] .service__title,
-  .js [data-reveal] .service__text {
-    opacity: 0;
-    transform: translateY(16px);
-  }
 
   .js [data-reveal].is-in .service__icon {
     animation: icon-ignite var(--dur-slower) linear both;
     animation-delay: calc(var(--i) * 120ms + 200ms);
   }
+}
 
-  .js [data-reveal].is-in .service__title,
-  .js [data-reveal].is-in .service__text {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity var(--dur-slower) var(--ease-out),
-      transform var(--dur-slower) var(--ease-out);
-    transition-delay: calc(var(--i) * 120ms + 300ms);
-  }
-
-  .js [data-reveal].is-in .service__text { transition-delay: calc(var(--i) * 120ms + 400ms); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .service,
+  .js [data-reveal] .service__title,
+  .js [data-reveal] .service__text { transform: none; }
 }
 
 /* Chispazo, baja, vuelve y queda prendido (mismo gesto que las letras del hero) */

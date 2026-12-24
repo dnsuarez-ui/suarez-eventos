@@ -83,10 +83,11 @@ window.HERO_CONFIG = {
     stagger: 80          /* escalonado de logo del header, nav y #EventMakers */
   },
 
-  /* Con prefers-reduced-motion: sin shader, sin letras ni acercamiento; fundido simple */
+  /* Con prefers-reduced-motion: sin shader, sin letras ni acercamiento; fundido
+     simple, con el mismo ritmo que el modo normal */
   reducedMotion: {
-    visible: 6500,
-    transition: 1500
+    visible: 1760,
+    transition: 960
   },
 
   /* Render */

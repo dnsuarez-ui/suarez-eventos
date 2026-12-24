@@ -115,21 +115,24 @@ video.work__media {
 
 /* ---------- Entrada de la tira ---------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  /* La tira entra después del título, con el mismo gesto */
-  .js .work__viewport[data-reveal] {
-    opacity: 0;
-    transform: translateY(40px);
-  }
+/* La tira entra después del título, con el mismo gesto.
+   Con reduced motion solo el fundido, sin desplazamiento. */
+.js .work__viewport[data-reveal] {
+  opacity: 0;
+  transform: translateY(calc(40 * var(--s)));
+}
 
-  .js .work__viewport.is-in {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity var(--dur-slower) var(--ease-out),
-      transform var(--dur-slower) var(--ease-out);
-    transition-delay: 240ms;
-  }
+.js .work__viewport.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slower) var(--ease-out),
+    transform var(--dur-slower) var(--ease-out);
+  transition-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .work__viewport[data-reveal] { transform: none; }
 }
 
 /* Ken Burns de las fotos: acercamiento lento con corrimiento, para que

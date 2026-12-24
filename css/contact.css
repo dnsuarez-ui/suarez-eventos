@@ -239,18 +239,21 @@ a.contact__icon:hover,
 }
 
 /* ---------- Entrada: la tarjeta sube, como los demás bloques ---------- */
+/* Con reduced motion solo el fundido, sin desplazamiento */
 
-@media (prefers-reduced-motion: no-preference) {
-  .js .contact__card[data-reveal] {
-    opacity: 0;
-    transform: translateY(calc(24 * var(--s)));
-  }
+.js .contact__card[data-reveal] {
+  opacity: 0;
+  transform: translateY(calc(24 * var(--s)));
+}
 
-  .js .contact__card.is-in {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity var(--dur-slower) var(--ease-out),
-      transform var(--dur-slower) var(--ease-out);
-  }
+.js .contact__card.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slower) var(--ease-out),
+    transform var(--dur-slower) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .contact__card[data-reveal] { transform: none; }
 }
